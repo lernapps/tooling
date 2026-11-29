@@ -124,17 +124,20 @@ describe("removeMapLinks", () => {
     expect(removeMapLinks()).toEqual([]);
   });
 
-  test("keeps a question whose only link is one to the map, and says where", () => {
-    const only = `blocks:
+  test("drops the optional links block when every link points to the map", () => {
+    write(`blocks:
   - type: choice
     links:
       - title: Karte
         url: ${MAP}
     explanation: Text
-`;
-    write(only);
-    expect(removeMapLinks()).toEqual([expect.stringMatching(/seite\.yaml:3: .*only a link to the learning map/)]);
-    expect(file()).toBe(only);
+`);
+    expect(removeMapLinks()).toEqual([expect.stringMatching(/seite\.yaml: removed 1 link to the learning map/)]);
+    expect(file()).toBe(`blocks:
+  - type: choice
+    explanation: Text
+`);
+    expect(removeMapLinks()).toEqual([]);
   });
 
   test("leaves an app that is no explainer, and files without map links, alone", () => {
