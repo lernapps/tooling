@@ -16,6 +16,7 @@ import onePerPage from "../check/rules/one-competency-per-page.ts";
 import onMap from "../check/rules/competencies-on-map.ts";
 import inOrder from "../check/rules/prerequisites-in-order.ts";
 import namesRecap from "../check/rules/recap-names-competencies.ts";
+import noSetting from "../check/rules/recap-no-setting.ts";
 import { loadMap, mapUrl, readExplainer } from "../check/explainer-map.ts";
 import type { Problem } from "../check/check.ts";
 import { repoRoot, tempDir } from "./support.ts";
@@ -73,6 +74,7 @@ const inOrderOf = async (project: string) => (await inOrder.run({ project })) as
 const short = (problems: Problem[] | undefined) =>
   problems?.map(({ where, found, severity }) => ({ where, found, severity }));
 const onMapOf = async (project: string) => (await onMap.run({ project })) as Problem[] | undefined;
+const settingOf = async (project: string) => (await noSetting.run({ project })) as Problem[] | undefined;
 const namesOf = async (project: string) => (await namesRecap.run({ project })) as Problem[] | undefined;
 
 let server: Server;
@@ -609,5 +611,55 @@ describe("recap-names-competencies", () => {
       r: recapPage("[physik/kraft, mathematik/erfunden, brueche]", "Nichts."),
     });
     expect(await namesOf(dir)).toEqual([]);
+  });
+});
+
+describe("recap-no-setting", () => {
+  const figure = [
+    "blocks:",
+    "  - type: section",
+    "    id: a",
+    "    title: A",
+    "    blocks:",
+    "      - type: figure",
+    "        image: images/x.svg",
+  ];
+
+  test("not an explainer in format 2: nothing to check", async () => {
+    expect(await settingOf(tempDir("no-app"))).toBeUndefined();
+    expect(await settingOf(explainer(undefined, { seite: undefined }, 1))).toBeUndefined();
+  });
+
+  test("a recap page with a figure: a warning at the page, pointing to intro", async () => {
+    const dir = explainer("mathematik/stochastik", {
+      r: ["recap: mathematik/haeufigkeiten", ...figure].join("\n"),
+    });
+    const problems = await settingOf(dir);
+    expect(problems).toHaveLength(1);
+    expect(problems?.[0]).toMatchObject({ where: "src/kapitel/r.yaml:2" });
+    expect(problems?.[0]?.fix).toContain("`intro`");
+  });
+
+  test("a recap page with a labelled figure counts as well", async () => {
+    const dir = explainer("mathematik/stochastik", {
+      r: ["recap: [mathematik/haeufigkeiten]", "blocks:", "  - type: labelled-figure", "    image: x.svg"].join("\n"),
+    });
+    expect(await settingOf(dir)).toHaveLength(1);
+  });
+
+  test("a recap page after the first learning page is reached on the way: no finding", async () => {
+    const dir = explainer("mathematik/stochastik", {
+      l: "competencies: [laplace]\nblocks: []",
+      r: ["recap: mathematik/haeufigkeiten", ...figure].join("\n"),
+    });
+    expect(await settingOf(dir)).toEqual([]);
+  });
+
+  test("a recap page without a figure, and a learning page with one: no finding", async () => {
+    const dir = explainer("mathematik/stochastik", {
+      r: "recap: mathematik/haeufigkeiten\nblocks:\n  - type: text\n    text: Nichts.",
+      l: ["competencies: [laplace]", ...figure].join("\n"),
+    });
+    expect(await settingOf(dir)).toEqual([]);
   });
 });
