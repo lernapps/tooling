@@ -15,7 +15,7 @@ id: topic-has-exercises
 The schema already requires an exercise on every page except a recap page (`recap`, one competency or a list), which
 needs none and may have two; judge whether it fits. A recap page is very compact and teaches nothing new: a collective
 recap at a chapter's start names each competency it repeats with its "Ich kann …" sentence, as a short self-check
-written by hand, with at most two exercises to check it; a finding when it explains something new, or when a page
+written by hand, with at most two exercises to check it; a finding when it explains something new (setting, characters and material of the app belong in `intro` of src/app.yaml, which the first learning page shows in a box; `recap-no-setting` warns about a figure there), or when a page
 with exercises that practise something says it repeats it instead of practising it (it is a page of the app's own
 competencies, not a recap). Open every page. A finding: an exercise
 that practises something other than what its page explains, or one whose solution or feedback does not let learners
