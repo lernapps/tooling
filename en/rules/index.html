@@ -106,6 +106,7 @@
 <tr><td><a href="#plan-file"><code>plan-file</code></a></td><td>tooling</td><td>error, warning at listing</td></tr>
 <tr><td><a href="#prerequisites-in-order"><code>prerequisites-in-order</code></a></td><td>tooling</td><td>warning</td></tr>
 <tr><td><a href="#recap-names-competencies"><code>recap-names-competencies</code></a></td><td>tooling</td><td>warning</td></tr>
+<tr><td><a href="#recap-no-setting"><code>recap-no-setting</code></a></td><td>tooling</td><td>warning</td></tr>
 <tr><td><a href="#retrospective-filled"><code>retrospective-filled</code></a></td><td>tooling</td><td>error, warning at listing</td></tr>
 <tr><td><a href="#stop-at-checkpoints"><code>stop-at-checkpoints</code></a></td><td>tooling</td><td>error, warning at listing</td></tr>
 <tr><td><a href="#strand-from-map"><code>strand-from-map</code></a></td><td>tooling</td><td>hint</td></tr>
@@ -699,6 +700,21 @@
 </ul>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/recap-names-competencies.ts"><code>check/rules/recap-names-competencies.ts</code></a>.</p>
+</section>
+
+<section id="recap-no-setting">
+<h2>A recap page at the start brings no setting of its own</h2>
+<p><code>recap-no-setting</code> · tooling · warning</p>
+<div>
+<p>&quot;Loslegen&quot; in the catalog leads to the first learning page and skips the start page and the recap pages before it. What only stands there never reaches the learner.</p>
+<ul>
+<li>A recap page before the first learning page repeats prerequisites from the learning map. Setting, characters and material of the app belong in <code>intro</code> in <code>src/app.yaml</code>: the runtime shows it on the start page and in a box above the first learning page. Or write them on the first learning page.</li>
+<li>The check warns about a figure on such a recap page: a picture of the app's own world is no prerequisite from the map. A figure that only repeats a prerequisite may stay.</li>
+<li>The review reads the text for the same fault (<code>topic-has-exercises</code>): a recap page that explains something new.</li>
+<li>A recap page later in the app is reached on the way through it; the check leaves it alone.</li>
+</ul>
+</div>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/recap-no-setting.ts"><code>check/rules/recap-no-setting.ts</code></a>.</p>
 </section>
 
 <section id="retrospective-filled">
