@@ -706,7 +706,7 @@
 <h2>A recap page at the start brings no setting of its own</h2>
 <p><code>recap-no-setting</code> · tooling · warning</p>
 <div>
-<p>&quot;Loslegen&quot; in the catalog leads to the first learning page and skips the start page and the recap pages before it. What only stands there never reaches the learner.</p>
+<p>&quot;Loslegen&quot; in the catalog leads to the first page of the app, a recap page included (runtime 0.36). Every recap page shows a banner with a button to the next lesson page, so a learner who knows the topic skips the recap with one click, and that page shows the app's <code>intro</code> in a box. What the first lesson page needs still belongs in <code>intro</code> or on that page: a learner may skip the recap.</p>
 <ul>
 <li>A recap page before the first learning page repeats prerequisites from the learning map. Setting, characters and material of the app belong in <code>intro</code> in <code>src/app.yaml</code>: the runtime shows it on the start page and in a box above the first learning page. Or write them on the first learning page.</li>
 <li>The check warns about a figure on such a recap page: a picture of the app's own world is no prerequisite from the map. A figure that only repeats a prerequisite may stay.</li>
