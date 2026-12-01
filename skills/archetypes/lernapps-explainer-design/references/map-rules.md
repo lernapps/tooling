@@ -91,8 +91,9 @@ scope: tooling
 severity: warning
 ```
 
-"Loslegen" in the catalog leads to the first learning page and skips the start page and the recap pages before it. What
-only stands there never reaches the learner.
+"Loslegen" in the catalog leads to the first page of the app, a recap page included (runtime 0.36). Every recap page
+shows a banner with a button to the next lesson page, so a learner who knows the topic skips the recap with one click, and
+that page shows the app's `intro` in a box. What the first lesson page needs still belongs in `intro` or on that page: a learner may skip the recap.
 
 - A recap page before the first learning page repeats prerequisites from the learning map. Setting, characters and
   material of the app belong in `intro` in `src/app.yaml`: the runtime shows it on the start page and in a box above
