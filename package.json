@@ -125,13 +125,13 @@
     "@lernapps/app-templates": "0.37.0",
     "axe-core": "4.14.1",
     "playwright": "1.65.1",
-    "skills": "1.9.0",
+    "skills": "1.9.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
     "@doctc/arc42": "0.38.0",
     "@lernapps/site": "github:lernapps/lernapps.github.io#6bd70d086f1e346b5b86470cf11fd0f896ef336a",
-    "@types/node": "26.6.10",
+    "@types/node": "26.6.11",
     "ajv": "8.20.0",
     "vite-plus": "1.4.0"
   },
