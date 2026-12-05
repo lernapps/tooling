@@ -122,7 +122,7 @@
     "arc42": "arc42 --dir docs/arc42"
   },
   "dependencies": {
-    "@lernapps/app-templates": "0.37.0",
+    "@lernapps/app-templates": "0.38.0",
     "axe-core": "4.14.1",
     "playwright": "1.65.2",
     "skills": "1.9.1",
