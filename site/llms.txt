@@ -59,8 +59,9 @@ Look things up here when you need them. Not needed for building.
   command lists its options with `--help`.
 - Schemas: validation report https://lernapps.net/tooling/schemas/validation-report.v1.schema.json, review verdict
   https://lernapps.net/tooling/schemas/verdict.v1.schema.json, catalog entry
-  https://lernapps.net/apps/schemas/entry.v1.schema.json. The schemas of a quiz and of an explainer are in the app:
-  node_modules/@lernapps/app-templates/runtime/quiz/quiz.v1.schema.json and .../explainer/explainer.v1.schema.json.
+  https://lernapps.net/apps/schemas/entry.v1.schema.json. The schema of a quiz is
+  node_modules/@lernapps/app-templates/runtime/quiz/quiz.v1.schema.json; an explainer's field types live directly in
+  the `lernapps-explainer` skill references.
 - GitHub, explained for creators: https://lernapps.net/tooling/github/
 - Keeping an app up to date, the two GitHub Apps and the settings: https://lernapps.net/tooling/github/updates/
 - Which assistant to build with, and three apps a budget model built: https://lernapps.net/tooling/assistants/

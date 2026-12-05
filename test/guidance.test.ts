@@ -421,3 +421,31 @@ test("llms.txt checks the entry criteria, has a fallback without npx and ends wi
   ])
     expect(existsSync(join(repoRoot, path)), path).toBe(true);
 });
+
+test("explainer skill references hold every block type and stay in sync with scripts/schema-refs.ts", async () => {
+  const { syncSchemaRefs, uncoveredBlockTypes } = await import("../scripts/schema-refs.ts");
+  expect(uncoveredBlockTypes()).toEqual([]);
+  expect(syncSchemaRefs(true)).toEqual([]);
+});
+
+test("agent-facing guidance and skills never direct readers to the raw explainer JSON schema", () => {
+  const forbidden = /(?:explainer\.v[12]|blocks\.v1|question\.v1|text\.v1)\.schema\.json|\$defs\/[A-Za-z]+/;
+  const offenders: string[] = [];
+  const walk = (relDir: string): void => {
+    for (const entry of readdirSync(join(repoRoot, relDir), { withFileTypes: true })) {
+      const rel = `${relDir}/${entry.name}`;
+      if (entry.isDirectory()) walk(rel);
+      else if (entry.name.endsWith(".md") || entry.name.endsWith(".txt")) {
+        const text = read(rel);
+        const match = forbidden.exec(text);
+        if (match) offenders.push(`${rel}: ${match[0]}`);
+      }
+    }
+  };
+  walk("skills");
+  walk("guidance");
+  const llmsText = read("site/llms.txt");
+  const llmsMatch = forbidden.exec(llmsText);
+  if (llmsMatch) offenders.push(`site/llms.txt: ${llmsMatch[0]}`);
+  expect(offenders).toEqual([]);
+});
