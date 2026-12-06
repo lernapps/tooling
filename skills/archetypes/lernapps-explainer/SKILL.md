@@ -96,8 +96,7 @@ These fail the build or the check most often. Each line says what to write inste
 - **Writing a page through the shell.** A heredoc with an unquoted delimiter replaces `$…` and `\`. Use your file
   tool, or `<<'EOF'`.
 
-These Markdown references hold the complete, generated field types for every block — never read the raw JSON schema
-files.
+These Markdown references hold the complete, generated field types for every block — never read the raw JSON schema files.
 
 [shell] After each page, run `npx vp build`: a problem is one line `file:line: place (language): what to do`. Fix where
 it points, then go on. Before each commit, run `npx vp check --fix`: it formats the YAML, which the commit hook
