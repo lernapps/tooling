@@ -1,6 +1,6 @@
 # Explainer rules for the place on the learning map
 
-"Map the content" of the skill says how to place an app on the map. These rules say what `lernapps check`, the
+"Map the content" of the skill says how to place an app on the map. These rules say what `lernapps check` (`validate.mjs`), the
 listing and the review hold it to. Read the section of the rule a finding names.
 
 Contents: `one-competency-per-page`, `prerequisites-in-order`, `competencies-on-map`, `content-matches-competencies`,
