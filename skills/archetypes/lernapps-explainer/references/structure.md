@@ -38,7 +38,7 @@ type DataFile = Record<string, DataValue>[] /* 1+ */
 An app that is not on the map has `format: 2` and `strand: none` and omits `competencies`, `ahead`, `recap` and `subject`.
 Which strand, competency and order: skill `lernapps-explainer-design` ("Map the content").
 
-[shell] `lernapps check` compares ids with the map before the push.
+[coding-agent] `lernapps check` compares ids with the map before the push.
 
 <!-- schema: structure-v2 (written by scripts/schema-refs.ts) -->
 

@@ -10,7 +10,7 @@ An explainer is chapters of pages that explain a topic, with exercises on every 
 YAML; the runtime makes navigation, contents, glossary, the tutor pages and other languages from it. What it can and
 cannot do is in the skill `lernapps-explainer`.
 
-[shell] The template's README, `node_modules/@lernapps/app-templates/explainer/README.md`, says it too: read it first.
+[coding-agent] The template's README, `node_modules/@lernapps/app-templates/explainer/README.md`, says it too: read it first.
 
 ## Map the content
 

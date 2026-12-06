@@ -11,7 +11,7 @@ page, data files in `src/data/`, images in `src/images/`. The runtime `@lernapps
 from it: pages, navigation, formulas, figures, exercises with feedback, the page without JavaScript and the tutor
 pages. You write a Vue component only where the plan names one.
 
-[shell] `create` wrote a placeholder with one chapter, one page and one exercise. Replace it with the planned content. A
+[coding-agent] `create` wrote a placeholder with one chapter, one page and one exercise. Replace it with the planned content. A
 complete chapter to look things up in is `node_modules/@lernapps/app-templates/explainer/src/prozent/`.
 
 ## A page
@@ -98,7 +98,7 @@ These fail the build or `lernapps check` (`validate.mjs`) most often. Each line 
 
 These Markdown references hold the complete, generated field types for every block — never read the raw JSON schema files.
 
-[shell] After each page, run `npx vp build`: a problem is one line `file:line: place (language): what to do`. Fix where
+[coding-agent] After each page, run `npx vp build`: a problem is one line `file:line: place (language): what to do`. Fix where
 it points, then go on. Before each commit, run `npx vp check --fix`: it formats the YAML, which the commit hook
 otherwise rejects. `npx --no -- lernapps check` runs everything and names the rule of each finding.
 
