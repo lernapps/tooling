@@ -89,7 +89,7 @@ severity: hint
 
 Examples only, for French; take the idea, not the words.
 
-[shell] The complete example app is
+[coding-agent] The complete example app is
 `node_modules/@lernapps/app-templates/explainer/examples/franzoesisch/`.
 
 - Situation: "Du triffst eine Austauschschülerin und stellst dich vor."
