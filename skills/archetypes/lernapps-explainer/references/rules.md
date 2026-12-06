@@ -1,6 +1,6 @@
 # Explainer rules
 
-The rules a finding of the build or of the check may name. Read the section of the rule the finding names.
+The rules a finding of the build or of `lernapps check` (`validate.mjs`) may name. Read the section of the rule the finding names.
 The rules for planning pages, figures and the place on the learning map are in skill `lernapps-explainer-design`
 (`references/rules.md`); those for questions in skill `lernapps-content-questions`; those for components in
 [components.md](components.md).

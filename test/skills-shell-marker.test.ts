@@ -1,6 +1,7 @@
 // The skills that a chat assistant without a shell reads (the browser path of lernapps practice) say what applies only
 // in a project with a shell: every line that names `npx`, `lernapps check`, `node_modules`, `.agents/`, `.vibe/`,
-// `npm run` or `curl` stands in a paragraph, list item or section that starts with `[shell]`, so that a chat skips it.
+// `npm run` or `curl` stands in a paragraph, list item or section that starts with `[shell]`, so that a chat skips it. A
+// line that names `lernapps check` together with `validate.mjs` (the check of the chat) needs no marking.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vite-plus/test";
@@ -30,7 +31,7 @@ export const unmarked = (text: string): string[] => {
   const flush = () => {
     const first = (block[0] ?? "").replace(/^\s*(?:[-*]|\d+\.)\s+/, "");
     if (!first.startsWith("[shell]") && headingLevel === 0) {
-      for (const line of block) if (SHELL.test(line)) found.push(line.trim());
+      for (const line of block) if (SHELL.test(line) && !/validate\.mjs/.test(line)) found.push(line.trim());
     }
     block = [];
   };
@@ -61,6 +62,7 @@ describe("shell-only passages of the skills a chat reads", () => {
   test("the checker finds an unmarked line and accepts the marked ones", () => {
     expect(unmarked("Run `npx vp build`.")).toEqual(["Run `npx vp build`."]);
     expect(unmarked("[shell] Run `npx vp build`.\nThen go on.")).toEqual([]);
+    expect(unmarked("`lernapps check` (`validate.mjs`) counts it.")).toEqual([]);
     expect(unmarked("- [shell] Run `npx x`\n  and `npm run dev`.")).toEqual([]);
     expect(unmarked("## [shell] Check\n\nRun `npx x`.\n\n## Other\n\nRun `npx y`.")).toEqual(["Run `npx y`."]);
   });

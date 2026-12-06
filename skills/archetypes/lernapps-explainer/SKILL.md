@@ -75,7 +75,7 @@ A new page is listed in `pages` of its `chapter.yaml`, a new chapter in `chapter
 
 ## Before the first page
 
-These fail the build or the check most often. Each line says what to write instead.
+These fail the build or `lernapps check` (`validate.mjs`) most often. Each line says what to write instead.
 
 - **A text with `: ` or a comma.** YAML reads `info: 12 % ist der Prozentsatz: Er sagt …` as a map, and a comma ends
   a value inside `{ … }` or `[ … ]`. Put such a text in double quotes, and write options, mistakes and table rows

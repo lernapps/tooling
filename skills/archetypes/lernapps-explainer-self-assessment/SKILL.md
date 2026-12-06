@@ -79,7 +79,7 @@ selfAssessment:
 
 ## Check
 
-- Build and the check: one line per problem (the hint on the size of a step names its file and place), e.g.
+- Build and `lernapps check` (`validate.mjs`): one line per problem (the hint on the size of a step names its file and place), e.g.
   `src/prozent/chapter.yaml:9: selfAssessment.pages[0].exercises[0]: /prozent/prozentwert/#prozent-raten names no exercise of src/prozent/prozentwert.yaml; …`.
   Fix where it points.
 - [shell] Do one run yourself in `npm run dev` at `/einschaetzung/`, and one at `/<chapter>/einschaetzung/?via=tutor`: it
