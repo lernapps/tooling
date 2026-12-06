@@ -1,6 +1,6 @@
 # Explainer rules for planning
 
-The rules a page is planned by. `lernapps check` counts what a number can decide, and the review reads each page
+The rules a page is planned by. The check counts what a number can decide, and the review reads each page
 against the others. A finding names its rule; read that rule's section.
 
 ## Contents
