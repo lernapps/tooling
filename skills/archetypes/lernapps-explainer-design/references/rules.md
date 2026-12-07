@@ -245,6 +245,7 @@ severity: error
   what is checked, no mark on the right spot. What learners need while they work (how many they marked) is fine
   when the task asks something else.
 - Neither the task's text nor its caption repeats an option.
+- A labelling task asks what the page taught, not what the picture shows.
 
 ## Numbers, mistakes and sources
 
