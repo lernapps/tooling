@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "base": {
+    "label": "326702109900146fba71320785cf66db0156abc3",
+    "commit": "326702109900146fba71320785cf66db0156abc3"
+  },
+  "head": {
+    "label": "c781a98fab5d3a7772b56e489a62e9c5d6de3906"
+  },
+  "acceptanceBase": "326702109900146fba71320785cf66db0156abc3",
+  "untracked": [],
+  "accepted": false,
+  "hasBlockingFindings": false,
+  "findings": [],
+  "groups": {
+    "warnings": [],
+    "untouched": [],
+    "updated": [],
+    "uncovered": []
+  },
+  "architecture": {
+    "elements": [],
+    "diagrams": [],
+    "edges": [],
+    "proseSections": [],
+    "documents": []
+  }
+}
