@@ -74,9 +74,8 @@ type SelfTest = {
   `legend: false`: only markers show, and learners name the parts. In both, `alt` describes the whole figure and names
   every marker with its part, even if that gives away the answer of a labelling task: a drawing with markers cannot be
   described without its parts.
-- `labelled-figure` with `model: models/<name>.glb`: a 3D model the learner turns; the image is its poster, each label
-  names its part (`node`). Beside the model `models/<name>.yaml` (`title`, `source`, `author`, `licence`); the app
-  installs `three@0.187.0`. The build checks size and nodes.
+- `labelled-figure` + `model: models/<name>.glb` (3D, credit in `models/<name>.yaml`): the image is its poster, each
+  label names its `node`.
 - `self-test`: short unchecked check for a recap page (not counted as an exercise). `definition` populates the glossary;
   `timeline` orders dated events earliest first.
 
