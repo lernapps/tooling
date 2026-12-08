@@ -109,8 +109,8 @@ cannot. Something new goes into the guide in the slice that adds it. -->
 <!-- archetype: code-start -->
 <!-- tasks: slices: one per competency, as written in Plan -->
 - [ ] **Checkpoint:** the pattern page, after the first slice. A slice in a pattern the app already has: show it to
-      the creator and go on. A new pattern: load skill `lernapps-learner-check`, do its learner check, fix what it
-      finds, then ask the creator whether the others may follow it, and wait.
+      the creator and go on. A new pattern: load skill `lernapps-learner-check`, do its learner check and its subject
+      check, fix what they find, then ask the creator whether the others may follow it, and wait.
 - [ ] Update the content guide so that it describes the app as it is now (`app-content-matches`).
 - [ ] Run `npx --no -- lernapps check` until it passes.
 - [ ] Look at every changed screen, at 360 px and on a desktop, as "Look at the app" of skill `lernapps-cli` says.
