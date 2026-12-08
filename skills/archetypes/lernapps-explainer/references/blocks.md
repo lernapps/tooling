@@ -74,6 +74,22 @@ type SelfTest = {
   `legend: false`: only markers show, and learners name the parts. In both, `alt` describes the whole figure and names
   every marker with its part, even if that gives away the answer of a labelling task: a drawing with markers cannot be
   described without its parts.
+- `labelled-figure` with a 3D model (`dec-labelled-figure-3d` of app-templates): where space is the content (a cell, the
+  heart, the eye, a flower), add `model: models/<name>.glb` and give each label the `node` it stands for, the name of
+  the part in the model (`{ x: 44, y: 46, node: Zellkern, text: Zellkern }`). The image stays: it is the poster, the
+  model from the front with the markers at their parts, shown without JavaScript and until the learner clicks
+  "3D-Modell laden". After the click the learner turns and zooms the model, the markers stay on their parts, and an eye
+  per line of the legend hides a part. An exercise on the parts stays a `matching` with the figure as material,
+  `legend: false`, `pairsFrom: material`; the model only shows.
+  - The model: `src/models/<name>.glb` (binary glTF 2.0) with `src/models/<name>.yaml` beside it: `title`, `source`,
+    `author`, `licence`, all four required. Free sources: NIH 3D, Smithsonian Open Access (CC0), Wikimedia Commons,
+    Sketchfab models under CC-BY. Every model is used by a figure.
+  - Everything in the one file, no Draco, meshopt or KTX2 compression and no WebP textures; at most 3 MB (a warning from
+    1.5 MB), 150 000 triangles, textures of at most 2048 pixels. Too large: simplify the mesh and shrink its textures
+    (e.g. in Blender or with glTF-Transform), and export again without compression.
+  - Each label names one node of the model, each node once: the build lists the nodes when a name is wrong. The texts
+    are the labels', never in the model.
+  - The app installs the library: `npm install --save-dev --save-exact three@0.187.0`.
 - `self-test`: short unchecked check for a recap page (not counted as an exercise). `definition` populates the glossary;
   `timeline` orders dated events earliest first.
 

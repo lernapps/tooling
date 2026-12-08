@@ -6,7 +6,7 @@
 - `chapters` and `pages` list every folder and file exactly once, in reading order. Nothing is sorted by name.
 - An app with one chapter hides it in the navigation; the addresses keep it (`/<chapter>/<page>/`).
 - Ids: lower-case letters, digits and hyphens, unique per level, kept once published. Reserved chapter ids:
-  `data`, `images`, `audio`, `medien`, `glossar`, `components`, `datasets`, `assets`, `scope`, `einschaetzung`.
+  `data`, `images`, `models`, `audio`, `medien`, `glossar`, `components`, `datasets`, `assets`, `scope`, `einschaetzung`.
 - Depth: page, section, subsection. Headings follow from the nesting. A box (`example`, `note`) holds no sections.
 - The runtime generates navigation, breadcrumbs, contents (from 3 sections on), and glossary from `definition` blocks.
 
