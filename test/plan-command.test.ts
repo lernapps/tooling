@@ -156,7 +156,7 @@ describe("adding tasks", () => {
   });
 
   test("a place without a task stops the plan there: the pattern page cannot be forgotten", () => {
-    const plan = until(inCode(), (task) => task.includes("**Checkpoint:** the pattern page"));
+    const plan = until(inCode(), (task) => task.includes("learner check on the pattern page"));
     const position = planPosition(plan);
     expect(position.empty?.name).toBe("pattern");
     expect(describePosition("p", position)).toContain('npx --no -- lernapps plan add --at pattern "<task>"');
