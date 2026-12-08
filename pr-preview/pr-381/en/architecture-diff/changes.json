@@ -5,7 +5,7 @@
     "commit": "c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a"
   },
   "head": {
-    "label": "7c011d508a9a5638d3ad0cff3796894b756aa4f6"
+    "label": "e1080a00f875e967ca9adba29d5e8f164d7c5a99"
   },
   "acceptanceBase": "c549d2bf6bcd089288cdaaa854d84b6ebfe1ff6a",
   "untracked": [],
@@ -33,7 +33,7 @@
             },
             "after": {
               "phase": "code",
-              "agent": "Lets a sub-agent use a page, and at the end the whole app, as a learner would, and as a teacher of the subject, and fixes what they find."
+              "agent": "Lets a sub-agent use a page, and at the end the whole app, as a learner would, and another in the role of a teacher of the subject, and fixes what they find."
             }
           }
         ],
