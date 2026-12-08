@@ -32,8 +32,9 @@ severity: error
 The runtime owns rendering, so that every explainer stays accessible, readable without JavaScript and up to date with
 `lernapps update`.
 
-- You write the YAML of app, chapters, pages and data, images in `src/images/`, and components with their logic and
-  tests in `src/components/`. Any other file in `src/` fails the build.
+- You write the YAML of app, chapters, pages and data, images in `src/images/`, 3D models with their credit in
+  `src/models/`, and components with their logic and tests in `src/components/`. Any other file in `src/` fails the
+  build.
 - `src/main.ts`, `index.html`, `e2e/explainer.e2e.ts` and the configuration stay as generated (`keep-the-preset`).
 - What the notation cannot express goes under "Where I had to guess" in the plan. Never code around the runtime, and
   never change it.

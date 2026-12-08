@@ -33,7 +33,8 @@ type LabelledFigure = {
   alt: Text
   caption?: Markdown
   legend?: boolean
-  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text })[] /* 1+ */
+  model?: string /* /^models/[a-z0-9]+(-[a-z0-9]+)*\.glb$/ */
+  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text; node?: string })[] /* 1+ */
   source: string | Record<string, string>
   licence: string
 }
@@ -74,6 +75,7 @@ type SelfTest = {
   `legend: false`: only markers show, and learners name the parts. In both, `alt` describes the whole figure and names
   every marker with its part, even if that gives away the answer of a labelling task: a drawing with markers cannot be
   described without its parts.
+- `labelled-figure` + `model`: a 3D model, credit in `models/<name>.yaml`; image = poster, each label its `node`.
 - `self-test`: short unchecked check for a recap page (not counted as an exercise). `definition` populates the glossary;
   `timeline` orders dated events earliest first.
 
