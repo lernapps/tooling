@@ -471,7 +471,7 @@ x-agent: Fixes every failed check from its message and never bypasses one; shows
 
 ##### lernapps-learner-check
 
-Goal: Before the creator sees the pattern page, and once for the whole app, someone uses the app in the browser as a learner of its grade and reports where a learner gets stuck; a teacher of the subject checks facts and exercises. The skill holds the steps and the briefs for one page, the whole app (which the review uses too) and the subject.
+Goal: Before the creator sees the pattern page, and once for the whole app, someone uses the app in the browser as a learner of its grade and reports where a learner gets stuck; a second sub-agent, in the role of a teacher of the subject, checks facts and exercises. No human takes part. The skill holds the steps and the briefs for one page, the whole app (which the review uses too) and the subject.
 
 ```arc42
 :::ignore W002 a part of the skills; the contract is the skills interface :::
@@ -483,7 +483,7 @@ path: skills/process/lernapps-learner-check
 technology: Markdown (agentskills.io)
 implements: concept-rule-catalog
 x-phase: code
-x-agent: Lets a sub-agent use a page, and at the end the whole app, as a learner would, and as a teacher of the subject, and fixes what they find.
+x-agent: Lets a sub-agent use a page, and at the end the whole app, as a learner would, and another in the role of a teacher of the subject, and fixes what they find.
 :::
 ```
 
