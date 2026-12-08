@@ -33,7 +33,8 @@ type LabelledFigure = {
   alt: Text
   caption?: Markdown
   legend?: boolean
-  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text })[] /* 1+ */
+  model?: string /* /^models/[a-z0-9]+(-[a-z0-9]+)*\.glb$/ */
+  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text; node?: string })[] /* 1+ */
   source: string | Record<string, string>
   licence: string
 }

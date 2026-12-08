@@ -12,7 +12,7 @@ Der Skill `lernapps-explainer` beschreibt das 3D-Modell einer beschrifteten Abbi
 - Befehle für gltf-transform nicht aufgenommen: ungeprüft.
 
 ## Notes
-- Pin heute: `@lernapps/app-templates` 0.38.0 in package.json.
+- Pin: `@lernapps/app-templates` 0.39.0 (Release von #281), Typen mit `scripts/schema-refs.ts` neu erzeugt.
 
 ## Explore
 ### Tasks
