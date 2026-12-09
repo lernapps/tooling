@@ -25,6 +25,7 @@ type Figure = {
   alt: Text
   caption: Markdown
   source?: string | Record<string, string>
+  author?: string | Record<string, string>
   licence?: string
 }
 type LabelledFigure = {
@@ -34,8 +35,9 @@ type LabelledFigure = {
   caption?: Markdown
   legend?: boolean
   model?: string /* /^models/[a-z0-9]+(-[a-z0-9]+)*\.glb$/ */
-  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text; node?: string })[] /* 1+ */
+  labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text; node?: string; at?: string })[] /* 1+ */
   source: string | Record<string, string>
+  author?: string | Record<string, string>
   licence: string
 }
 type Table = { type: "table"; caption: Text; header?: Markdown[] /* 1+ */; rowHeaders?: boolean; rows: (Markdown[] /* 1+ */)[] /* 1+ */ }
@@ -47,6 +49,7 @@ type Quote = {
   text: Markdown
   origin: { author: Text; work?: Text; year?: number | Text }
   source: string | Record<string, string>
+  author?: string | Record<string, string>
   licence: string
 }
 type Code = {
