@@ -26,10 +26,8 @@ page, which a link. -->
 
 ## code-start
 
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool:
-      `.agents/skills/lernapps-explainer/references/blocks.md` and
-      `.agents/skills/lernapps-explainer/references/exercises.md`. A foreign language: also
-      `references/language-tasks.md` in the same folder. A component in the plan: also `references/components.md`.
+- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool, each reference that "Read when" of
+      skill `lernapps-explainer` names for this app's content.
 - [ ] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 

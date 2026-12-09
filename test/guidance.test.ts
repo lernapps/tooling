@@ -365,7 +365,10 @@ test("the reading path of an explainer stays within its budget", () => {
   // a text that grows makes room by moving what a finding can name into a reference read on demand.
   // Raised from 113 000 for the subject check: trivial exercises got past every check (`exercise-needs-the-page`).
   // Raised from 115 000 for the schema types of app-templates 0.39 to 0.41, which the skill generates: the 3D model of a
-  // labelled figure (model, node, at) and the author of an image's credit.
+  // labelled figure (model, node, at) and the author of an image's credit. Lowered from 115 500 to 111 500 (the path
+  // had 111 037): the rules `lernapps check` counts are read on demand in skill `lernapps-explainer`, the credit of a
+  // block is one generated type, what the build says about a self-assessment is a reference, and the plan navigates
+  // instead of repeating its skills and AGENTS.md.
   const skill = (group: string, name: string, ...references: string[]) =>
     ["SKILL.md", ...references.map((reference) => `references/${reference}`)].map(
       (path) => `skills/${group}/${name}/${path}`,
@@ -392,7 +395,7 @@ test("the reading path of an explainer stays within its budget", () => {
     expect(plan, `the plan of the explainer loads ${name}`).toContain(`\`${name}\``);
   }
   const characters = plan.length + path.reduce((sum, file) => sum + read(file).length, 0);
-  expect(characters).toBeLessThanOrEqual(115_500);
+  expect(characters).toBeLessThanOrEqual(111_500);
 });
 
 test("AGENTS.md holds every process rule of workflow-rules.md, as the table scripts/agents-md.ts writes", async () => {
