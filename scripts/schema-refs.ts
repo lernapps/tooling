@@ -113,6 +113,14 @@ const REF_ALIASES: Readonly<Record<string, string>> = {
   "urn:lernapps:schema:explainer.v2#/$defs/competency": "Competency",
 };
 
+/**
+ * Definitions that an object takes in whole (`allOf: [{ $ref }]`) and that are written once as their own type: the
+ * object then reads `{ … } & Name`, with the fields it requires of them in a comment, instead of repeating each field.
+ */
+const SHARED_PARTS: Readonly<Record<string, string>> = {
+  "urn:lernapps:schema:blocks.v1#/$defs/credit": "Credit",
+};
+
 function canonicalRef(ref: string, currentId: string): string {
   if (ref.startsWith("#")) return `${currentId}${ref}`;
   return ref;
@@ -194,6 +202,8 @@ interface MergedObject {
   dependentRequired: Record<string, string[]>;
   additionalProperties: boolean | JsonSchema | undefined;
   branches: { ifSchema: JsonSchema; thenSchema: JsonSchema; scopeId: string }[];
+  /** Shared parts (SHARED_PARTS) the object takes in whole, as their type names with the fields it requires of them. */
+  parts: { name: string; required: string[] }[];
 }
 
 function mergeObject(reg: SchemaRegistry, schema: JsonSchema, scopeId: string, includeBranches = true): MergedObject {
@@ -201,6 +211,7 @@ function mergeObject(reg: SchemaRegistry, schema: JsonSchema, scopeId: string, i
   const required = new Set<string>();
   const dependentRequired: Record<string, string[]> = {};
   const branches: { ifSchema: JsonSchema; thenSchema: JsonSchema; scopeId: string }[] = [];
+  const sharedParts: { name: string; fields: string[] }[] = [];
   let additionalProperties: boolean | JsonSchema | undefined = schema.additionalProperties;
 
   const collect = (node: JsonSchema, scope: string): void => {
@@ -217,7 +228,11 @@ function mergeObject(reg: SchemaRegistry, schema: JsonSchema, scopeId: string, i
     }
     if (node.additionalProperties !== undefined) additionalProperties = node.additionalProperties;
     for (const part of node.allOf ?? []) {
-      if (part.if && part.then) {
+      const shared = part.$ref ? SHARED_PARTS[canonicalRef(part.$ref, scope)] : undefined;
+      if (shared && part.$ref) {
+        const target = resolveRef(reg, part.$ref, scope);
+        sharedParts.push({ name: shared, fields: Object.keys(target.schema.properties ?? {}) });
+      } else if (part.if && part.then) {
         if (includeBranches) branches.push({ ifSchema: part.if, thenSchema: part.then, scopeId: scope });
       } else {
         collect(part, scope);
@@ -226,7 +241,9 @@ function mergeObject(reg: SchemaRegistry, schema: JsonSchema, scopeId: string, i
   };
 
   collect(schema, scopeId);
-  return { properties, required, dependentRequired, additionalProperties, branches };
+  const parts = sharedParts.map(({ name, fields }) => ({ name, required: fields.filter((f) => required.has(f)) }));
+  for (const { required: fields } of parts) for (const field of fields) required.delete(field);
+  return { properties, required, dependentRequired, additionalProperties, branches, parts };
 }
 
 function renderType(reg: SchemaRegistry, schema: JsonSchema, scopeId: string, indent = 0): string {
@@ -352,12 +369,15 @@ function renderObjectBody(
     lines.push(`[key: string]: ${valType}`);
   }
 
+  const shared = merged.parts
+    .map(({ name, required }) => ` & ${name}${required.length > 0 ? ` /* ${required.join(", ")} required */` : ""}`)
+    .join("");
   // Keep short flat objects on one line for compactness
   const singleLine = `{ ${lines.join("; ")} }`;
   if (!singleLine.includes("\n") && singleLine.length <= 128) {
-    return singleLine;
+    return singleLine + shared;
   }
-  return `{\n${lines.map((l) => `${pad}${l}`).join("\n")}\n${closePad}}`;
+  return `{\n${lines.map((l) => `${pad}${l}`).join("\n")}\n${closePad}}${shared}`;
 }
 
 function renderDef(
@@ -471,6 +491,7 @@ export const SECTIONS: readonly SchemaSection[] = [
         renderBlockDef(reg, reg.blocks, "textBlock", "TextBlock", "text"),
         renderBlockDef(reg, reg.blocks, "formula", "Formula", "formula"),
         renderDef(reg, reg.blocks, "drawing", "Drawing"),
+        renderDef(reg, reg.blocks, "credit", "Credit"),
         renderBlockDef(reg, reg.blocks, "figure", "Figure", "figure"),
         renderBlockDef(reg, reg.blocks, "labelledFigure", "LabelledFigure", "labelled-figure"),
         renderBlockDef(reg, reg.blocks, "table", "Table", "table"),

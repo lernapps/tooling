@@ -18,16 +18,8 @@ type Section = { type: "section"; id: Id; title: Text; blocks: Block[] }
 type TextBlock = { type: "text"; text: Markdown }
 type Formula = { type: "formula"; formula: Latex }
 type Drawing = { kind: "hundred-grid"; filled: number /* 0..100 */ } | { kind: "bar"; part: number /* >=0 */; whole: number /* >0 */ }
-type Figure = {
-  type: "figure"
-  draw?: Drawing
-  image?: Image /* requires source, licence */
-  alt: Text
-  caption: Markdown
-  source?: string | Record<string, string>
-  author?: string | Record<string, string>
-  licence?: string
-}
+type Credit = { source?: string | Record<string, string>; author?: string | Record<string, string>; licence?: string }
+type Figure = { type: "figure"; draw?: Drawing; image?: Image /* requires source, licence */; alt: Text; caption: Markdown } & Credit
 type LabelledFigure = {
   type: "labelled-figure"
   image: Image
@@ -36,22 +28,12 @@ type LabelledFigure = {
   legend?: boolean
   model?: string /* /^models/[a-z0-9]+(-[a-z0-9]+)*\.glb$/ */
   labels: ({ marker?: string /* 1..3 chars */; x: number /* 0..100 */; y: number /* 0..100 */; text: Text; node?: string; at?: string })[] /* 1+ */
-  source: string | Record<string, string>
-  author?: string | Record<string, string>
-  licence: string
-}
+} & Credit /* source, licence required */
 type Table = { type: "table"; caption: Text; header?: Markdown[] /* 1+ */; rowHeaders?: boolean; rows: (Markdown[] /* 1+ */)[] /* 1+ */ }
 type Event = { date: number | string /* YYYY[-MM[-DD]] */; label?: Text; title: Text; text?: Markdown }
 type Timeline = { type: "timeline"; events?: Event[] /* 1+ */; data?: Id }
 type Definition = { type: "definition"; term: Text; explanation: Markdown }
-type Quote = {
-  type: "quote"
-  text: Markdown
-  origin: { author: Text; work?: Text; year?: number | Text }
-  source: string | Record<string, string>
-  author?: string | Record<string, string>
-  licence: string
-}
+type Quote = { type: "quote"; text: Markdown; origin: { author: Text; work?: Text; year?: number | Text } } & Credit /* source, licence required */
 type Code = {
   type: "code"
   language: "bash" | "c" | "css" | "html" | "java" | "javascript" | "json" | "plaintext" | "python" | "sql" | "typescript"

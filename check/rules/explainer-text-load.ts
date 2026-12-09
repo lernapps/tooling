@@ -1,6 +1,6 @@
 // A page that is mostly text to read loses young learners: long, with nothing to look at or do before the learner has
 // read on. The numbers come from the YAML (check/explainer-structure.ts); the limits are the ones real explainers keep
-// to, measured on two apps (skill lernapps-explainer-design, rule explainer-text-load). It needs the app's repo, with
+// to, measured on two apps (skill lernapps-explainer, rule explainer-text-load). It needs the app's repo, with
 // `format: 2` in src/app.yaml.
 import type { Check } from "../check.ts";
 import { readExplainer } from "../explainer-map.ts";
