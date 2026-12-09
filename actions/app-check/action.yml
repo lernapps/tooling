@@ -41,7 +41,7 @@ inputs:
     default: ${{ github.ref == 'refs/heads/main' || github.event.pull_request.head.repo.full_name == github.repository }}
 outputs:
   scope:
-    description: The change scope of the event (none, docs or all); only all checks the app
+    description: The change scope of the event (none, docs, entries or all); only all checks the app
     value: ${{ steps.changes.outputs.scope }}
   reused:
     description: The run whose check of the same tree a push to main took instead of checking (empty when it checked)

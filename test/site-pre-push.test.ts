@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vite-plus/test";
-import { type Step, sitePrePush } from "../changes/site-pre-push.ts";
+import { type Step, sitePrePush, steps } from "../changes/site-pre-push.ts";
 import { ok, repoRoot, tempDir, testEnv } from "./support.ts";
 
 // The hook runs git in this process: without the variables git sets for a hook, which would point its commands at
@@ -62,6 +62,13 @@ test("a push of only docs builds and checks the site, without its tests", GIT, (
   const { code, output, ran } = hook(TESTS, ["docs/guide.md"]);
   expect(code, output).toBe(0);
   expect(ran).toEqual(["npm run build", "npm run check"]);
+});
+
+test("a push of only entries builds and checks the site, without its tests, like docs", GIT, () => {
+  const { dir } = site(TESTS, ["entries/musik.yaml"]);
+  expect(steps("entries", dir).map(([name]) => name)).toEqual(["npm run build", "npm run check"]);
+  expect(steps("docs", dir).map(([name]) => name)).toEqual(["npm run build", "npm run check"]);
+  expect(steps("all", dir).map(([name]) => name)).toEqual(["npm run build", "npm run check", "npm run test:pre-push"]);
 });
 
 test("any other push also runs the site's own fast tests, when it names them", GIT, () => {

@@ -28,7 +28,7 @@ outputs:
     description: The app's address (empty when nothing was published)
     value: ${{ steps.after.outputs.url }}
   scope:
-    description: The change scope of the event (none, docs or all); only all publishes
+    description: The change scope of the event (none, docs, entries or all); only all publishes
     value: ${{ steps.changes.outputs.scope }}
 runs:
   using: composite

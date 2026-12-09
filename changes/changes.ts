@@ -7,9 +7,11 @@
 //   none  every changed file is the plan (.vibe/**): nothing runs
 //   docs  every changed file is docs (docs/**/*.md) or the plan: only the site's checks and deployment run; an app
 //         has no site, so nothing runs
+//   entries  every changed file is plan, docs or an entry of the catalog (a repo declares them, `lernapps.changes.entries`;
+//         none by default): the site's build, checks and deployment run, the tests of the code do not
 //   all   anything else, and whenever the changed files are not known: everything runs
 //
-// `none` and `docs` are allowlists: a path on neither is `all`, so a new folder never causes a skip.
+// `none`, `docs` and `entries` are allowlists: a path on none of them is `all`, so a new folder never causes a skip.
 // Only Node's own modules: the actions run it from their own checkout without installing anything (changes/main.ts).
 import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
@@ -17,15 +19,17 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { CHANGES_OPTIONS, CHANGES_USAGE, UsageError } from "../src/usage.ts";
 
-export type Scope = "none" | "docs" | "all";
+export type Scope = "none" | "docs" | "entries" | "all";
 export type Kind = "app" | "tooling" | "site";
 export const KINDS: readonly Kind[] = ["app", "tooling", "site"];
 
-/** The patterns of a repo's change scope: the allowlists of `none` and `docs`, and what is `all` regardless. */
+/** The patterns of a repo's change scope: the allowlists of `none`, `docs` and `entries`, and what is `all` regardless. */
 export interface Rules {
   kind: Kind;
   none: readonly string[];
   docs: readonly string[];
+  /** The entries of a catalog: what a listing changes. No default: only a repo that names them has the scope. */
+  entries: readonly string[];
   /** Exceptions: a path that matches one of these is `all`, also when it matches `none` or `docs`. */
   all: readonly string[];
 }
@@ -36,9 +40,9 @@ export interface Rules {
  * or catalog repo.
  */
 export const DEFAULTS: Record<Kind, Rules> = {
-  app: { kind: "app", none: [".vibe/**"], docs: ["docs/**/*.md"], all: [] },
-  tooling: { kind: "tooling", none: [".vibe/**"], docs: ["docs/**/*.md"], all: [] },
-  site: { kind: "site", none: [".vibe/**"], docs: ["docs/**/*.md"], all: [] },
+  app: { kind: "app", none: [".vibe/**"], docs: ["docs/**/*.md"], entries: [], all: [] },
+  tooling: { kind: "tooling", none: [".vibe/**"], docs: ["docs/**/*.md"], entries: [], all: [] },
+  site: { kind: "site", none: [".vibe/**"], docs: ["docs/**/*.md"], entries: [], all: [] },
 };
 
 /** The npm script that checks the built site of a kind of repo, after `npm run build`; an app has no site. */
@@ -103,15 +107,30 @@ export function classify(files: readonly string[] | undefined, rules: Rules): Cl
   if (files === undefined) return { scope: "all", reason: "the changed files are not known" };
   if (files.length === 0) return { scope: "all", reason: "no changed files are known" };
   let docs = 0;
+  let entries = 0;
   for (const file of files) {
     if (matchesAny(file, rules.all)) {
       return { scope: "all", reason: `${file} is an exception of this repo (lernapps.changes.all)` };
     }
     if (matchesAny(file, rules.none)) continue;
-    if (!matchesAny(file, rules.docs)) return { scope: "all", reason: `${file} is neither plan nor docs` };
-    docs++;
+    if (matchesAny(file, rules.docs)) {
+      docs++;
+    } else if (matchesAny(file, rules.entries)) {
+      entries++;
+    } else {
+      return {
+        scope: "all",
+        reason: `${file} is neither plan nor docs${rules.entries.length > 0 ? " nor an entry" : ""}`,
+      };
+    }
   }
   const count = (n: number) => `${n} changed file${n === 1 ? "" : "s"}`;
+  if (entries > 0) {
+    return {
+      scope: "entries",
+      reason: `${count(files.length)}, only entries (${rules.entries.join(", ")}), docs and the plan`,
+    };
+  }
   return docs === 0
     ? { scope: "none", reason: `${count(files.length)}, only the plan (${rules.none.join(", ")})` }
     : { scope: "docs", reason: `${count(files.length)}, only docs (${rules.docs.join(", ")}) and the plan` };
@@ -125,12 +144,16 @@ export function classifyPush(files: readonly string[] | undefined, rules: Rules)
   return files?.length === 0 ? { scope: "none", reason: "the push changes no file" } : classify(files, rules);
 }
 
-/** What runs for a scope in a kind of repo: the code (build, tests), the site's checks and deployment. */
+/**
+ * What runs for a scope in a kind of repo: the code (build, tests), the site's checks and deployment. Docs and entries
+ * run the site only, and only in a repo that has one.
+ */
 export function runs(scope: Scope, kind: Kind): { code: boolean; site: boolean } {
-  return { code: scope === "all", site: scope === "all" || (scope === "docs" && SITE_CHECK[kind] !== undefined) };
+  const siteOnly = (scope === "docs" || scope === "entries") && SITE_CHECK[kind] !== undefined;
+  return { code: scope === "all", site: scope === "all" || siteOnly };
 }
 
-const CONFIG_KEYS = ["kind", "none", "docs", "all"] as const;
+const CONFIG_KEYS = ["kind", "none", "docs", "entries", "all"] as const;
 
 function patterns(value: unknown, key: string): string[] {
   const where = `package.json lernapps.changes.${key}`;
@@ -158,7 +181,7 @@ function detectKind(dir: string, manifest: Record<string, unknown>): Kind {
 
 /**
  * The rules of the repo in `dir`: the default map of its kind, with the exceptions its package.json declares in
- * `lernapps.changes` ({ kind?, none?, docs?, all? }: `none` and `docs` add patterns to the allowlists, `all` makes
+ * `lernapps.changes` ({ kind?, none?, docs?, entries?, all? }: `none` and `docs` add patterns to the allowlists, `entries` names the entries of a catalog, `all` makes
  * paths `all` regardless). Throws ChangesConfigError when that configuration is malformed.
  */
 export function loadRules(dir: string): Rules {
@@ -183,7 +206,7 @@ export function loadRules(dir: string): Rules {
     const changes = (lernapps as Record<string, unknown>)["changes"];
     if (changes !== undefined) {
       if (typeof changes !== "object" || changes === null || Array.isArray(changes)) {
-        throw new ChangesConfigError("package.json lernapps.changes: an object with kind, none, docs, all");
+        throw new ChangesConfigError("package.json lernapps.changes: an object with kind, none, docs, entries, all");
       }
       config = changes as Record<string, unknown>;
     }
@@ -204,11 +227,13 @@ export function loadRules(dir: string): Rules {
     kind = config["kind"] as Kind;
   }
   const defaults = DEFAULTS[kind];
-  const extra = (key: "none" | "docs" | "all") => (config[key] === undefined ? [] : patterns(config[key], key));
+  const extra = (key: "none" | "docs" | "entries" | "all") =>
+    config[key] === undefined ? [] : patterns(config[key], key);
   return {
     kind,
     none: [...defaults.none, ...extra("none")],
     docs: [...defaults.docs, ...extra("docs")],
+    entries: [...defaults.entries, ...extra("entries")],
     all: [...defaults.all, ...extra("all")],
   };
 }
@@ -269,16 +294,26 @@ export function pushedFiles(lines: string, cwd = "."): string[] | undefined {
   return [...paths];
 }
 
-/** Fetches the whole history once, when the clone is shallow (as actions/checkout makes it by default). */
-function unshallow(cwd: string): boolean {
+/**
+ * Fetches the given commits into a shallow clone (as actions/checkout makes it by default), with `depth` commits of
+ * their history, or all of it when `depth` is undefined. Only these commits and what they reach, never the other
+ * branches: `git fetch --unshallow origin` would also fetch every branch of the remote (a site's gh-pages holds all
+ * its previews and its whole history). False when the clone is not shallow or the fetch fails.
+ */
+function fetchCommits(cwd: string, shas: readonly string[], depth: number | undefined): boolean {
   if (git(cwd, "rev-parse", "--is-shallow-repository").stdout.trim() !== "true") return false;
-  return git(cwd, "fetch", "--quiet", "--no-tags", "--unshallow", "origin").status === 0;
+  const how = depth === undefined ? "--unshallow" : `--depth=${depth}`;
+  return git(cwd, "fetch", "--quiet", "--no-tags", how, "origin", ...shas).status === 0;
 }
+
+/** How much history a shallow clone is given for the commits of a range, one step after the other, until it is enough. */
+const DEEPEN = { push: [1], pullRequest: [100, 1000, undefined] } as const;
 
 /**
  * The files between two commits: with `mergeBase`, what `head` adds to its merge base with `base` (a pull request);
- * else the difference from `base` to `head` (a push: before..after). A shallow clone is deepened once when a commit
- * or the merge base is missing. Undefined when the commits cannot be found.
+ * else the difference from `base` to `head` (a push: before..after). A shallow clone is given only what is missing:
+ * for a push the two commits (their trees are all a diff needs), for a pull request more and more of the history of
+ * the two until the merge base is there. Undefined when the commits cannot be found.
  */
 export function rangeFiles(base: string, head: string, mergeBase: boolean, cwd = "."): string[] | undefined {
   const attempt = (): string[] | undefined => {
@@ -286,7 +321,12 @@ export function rangeFiles(base: string, head: string, mergeBase: boolean, cwd =
     const from = mergeBase ? git(cwd, "merge-base", base, head).stdout.trim() : base;
     return from === "" ? undefined : diffNames(cwd, from, head);
   };
-  return attempt() ?? (unshallow(cwd) ? attempt() : undefined);
+  let files = attempt();
+  for (const depth of mergeBase ? DEEPEN.pullRequest : DEEPEN.push) {
+    if (files !== undefined || !fetchCommits(cwd, [base, head], depth)) break;
+    files = attempt();
+  }
+  return files;
 }
 
 /**

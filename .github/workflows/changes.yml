@@ -2,11 +2,12 @@ name: Changes
 
 # The change scope of the event, for the jobs of the calling workflow to decide what runs: `lernapps changes --ci`
 # (changes/changes.ts; `lernapps changes --help` describes the map, the sources and the configuration).
-#   scope  none (only the plan, .vibe/**), docs (only docs/**/*.md and the plan) or all (anything else, a new branch,
-#          workflow_dispatch, any changed files that cannot be known)
-#   kind   app, tooling or site: what docs runs
+#   scope  none (only the plan, .vibe/**), docs (only docs/**/*.md and the plan), entries (only the entries a repo
+#          declares in package.json lernapps.changes.entries, docs and the plan: a listing) or all (anything else, a new
+#          branch, workflow_dispatch, any changed files that cannot be known)
+#   kind   app, tooling or site: what docs and entries run
 #   code   "true" when the build and the tests of the code run (scope all)
-#   site   "true" when the site's checks and deployment run (scope all, or docs in a repo with a site)
+#   site   "true" when the site's checks and deployment run (scope all, or docs or entries in a repo with a site)
 # An app needs none of this: the actions app-check, app-publish and app-preview ask the same classifier themselves.
 #
 # Required checks must never stay "Pending": no paths filter on the workflow (a workflow that does not start leaves
@@ -46,7 +47,7 @@ on:
         default: main
     outputs:
       scope:
-        description: The change scope, none, docs or all
+        description: The change scope, none, docs, entries or all
         value: ${{ jobs.changes.outputs.scope }}
       kind:
         description: The kind of the repo, app, tooling or site
@@ -55,7 +56,7 @@ on:
         description: '"true" when the build and the tests of the code run (scope all)'
         value: ${{ jobs.changes.outputs.code }}
       site:
-        description: '"true" when the site''s checks and deployment run (scope all, or docs in a repo with a site)'
+        description: '"true" when the site''s checks and deployment run (scope all, docs or entries in a repo with a site)'
         value: ${{ jobs.changes.outputs.site }}
 
 permissions:
@@ -72,7 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # the merge base of a pull request, the commit before a push
+          fetch-depth: 1 # the classifier fetches what it needs: the commit before a push, the merge base of a pull request (never gh-pages)
       - if: github.repository != 'lernapps/tooling'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

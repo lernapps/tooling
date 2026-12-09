@@ -29,7 +29,7 @@ outputs:
     description: The preview's address
     value: ${{ steps.before.outputs.url }}
   scope:
-    description: The change scope of the event (none, docs or all); only all makes a preview
+    description: The change scope of the event (none, docs, entries or all); only all makes a preview
     value: ${{ steps.changes.outputs.scope }}
 runs:
   using: composite

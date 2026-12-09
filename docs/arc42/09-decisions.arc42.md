@@ -246,8 +246,11 @@ addresses: qg-guidance-evolves, con-one-owner
 end-to-end tests it could not affect; a paths filter on a workflow avoids that, but leaves a required check
 "Pending" for ever. **Decision:** one classifier in the tooling decides what a change can affect, and the hooks, the
 app actions and a reusable workflow ask it first. Only the plan does nothing; only docs run only a site's checks and
-deployment, which an app does not have; anything else, and any change whose files are not known, runs everything.
-The plan and the docs are allowlists, so an unknown path never causes a skip; a repo may declare exceptions.
+deployment, which an app does not have; a catalog repo may also declare its entries (`lernapps.changes.entries`), whose
+changes run the site but not the tests of the code, because a listing cannot change what those tests check; anything
+else, and any change whose files are not known, runs everything. The plan, the docs and the entries are allowlists, so
+an unknown path never causes a skip; a repo may declare exceptions. The classifier fetches only the commits it needs
+into the shallow clone of CI, never the other branches (a site's gh-pages holds every preview).
 Workflows have no paths filter: their jobs are gated, and one final job always runs and reports the result.
 **Consequences:** a plan or docs commit costs seconds, in an app's hooks and CI and in the tooling's; app repos get it
 with the next version of the actions, without configuration; a required check never waits for a run that does not

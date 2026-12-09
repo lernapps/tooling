@@ -9,7 +9,7 @@ export class UsageError extends Error {}
 export const USAGE = `Usage: lernapps <command> [options]
 
 Commands:
-  changes [--staged | --pushed | --ci]            what a change can affect: none, docs or all
+  changes [--staged | --pushed | --ci]            what a change can affect: none, docs, entries or all
   check [--pre-commit] [--pre-push] [<dir|url>]   run the checks of a repo, a built app or an app on a URL
   create --archetype <name> [<dir>]               write a new app from the archetype's template
   hooks                                           install the app's git hooks (the app's prepare script)
@@ -135,10 +135,13 @@ Prints the change scope of a change: what it can affect, and so what the hooks a
   none   every changed file is a plan: .vibe/**. Nothing runs
   docs   every changed file is docs, docs/**/*.md, or the plan. Only the site's checks and deployment run; an
          app has no site (its bundle holds no docs), so nothing runs
+  entries  every changed file is an entry of a catalog (a repo declares them, see below), docs or the plan. The
+         site's checks and deployment run, the tests of the code do not; an app has no site, so nothing runs
   all    anything else, also when the changed files are not known, or none are. Everything runs
 
 "Docs" are only Markdown files below docs/ (docs/**/*.md). README.md, AGENTS.md and every other path are not
-docs. The lists of none and docs are allowlists: every other path is all, so a new folder never causes a skip.
+docs. The lists of none, docs and entries are allowlists: every other path is all, so a new folder never causes a
+skip. A repo has no entries unless it declares them.
 
 Where the changed files come from (one source):
   --staged         the staged files (the pre-commit hook)
@@ -147,7 +150,8 @@ Where the changed files come from (one source):
                    hand) or an unknown commit is all
   --ci             the GitHub Actions event: a pull request against the merge base with its base, a push to a
                    branch before..after; a new branch, workflow_dispatch and any other event is all. A shallow
-                   clone is deepened once when a commit is missing. Also writes the step outputs scope, kind, code
+                   clone is given only the missing commits (the commit before a push; more and more of the history of a pull
+                   request, until its merge base is there), never the other branches. Also writes the step outputs scope, kind, code
                    (true when the code's build and tests run: scope all) and site (true when the site's checks and
                    deployment run) to GITHUB_OUTPUT, and a notice when something is skipped
   --base <rev>     what --head (default HEAD) adds to its merge base with <rev>
@@ -159,14 +163,15 @@ site (any other: a site or the catalog). A repo may name its kind and declare ex
 key optional, each list of path patterns relative to the repo root (** any folders, * any characters but /, a
 pattern ending in / a folder):
   "lernapps": { "changes": { "kind": "site", "none": ["notes/**"], "docs": ["handbook/**/*.md"],
-                             "all": ["docs/generated/**"] } }
+                             "entries": ["entries/*.yaml"], "all": ["docs/generated/**"] } }
   kind   app, tooling or site, instead of the detected one
   none   more patterns that are plan: nothing runs for them
   docs   more patterns that are docs
+  entries  the patterns of the entries of a catalog; none by default
   all    patterns that are all, also where they match none or docs
 Any other key, or a malformed value, is an error.
 
-Prints the scope (none, docs or all) on standard output and why on standard error.
+Prints the scope (none, docs, entries or all) on standard output and why on standard error.
 Exit codes: 0 when the scope is printed, 1 when package.json lernapps.changes is malformed, 2 on a usage error.
 
 Options:
