@@ -555,7 +555,7 @@
 <li>At least four exercises on a page (a component counts), not three quarters or more guessable choices (single choice, multiple choice, true or false) without a component, and not all of one kind.</li>
 </ul>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-interaction.ts"><code>check/rules/explainer-interaction.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-interaction.ts"><code>check/rules/explainer-interaction.ts</code></a>.</p>
 </section>
 
 <section id="explainer-page-variety">
@@ -566,7 +566,7 @@
 <li>From four pages on, no one set of exercise kinds on half of the pages or more.</li>
 </ul>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-page-variety.ts"><code>check/rules/explainer-page-variety.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-page-variety.ts"><code>check/rules/explainer-page-variety.ts</code></a>.</p>
 </section>
 
 <section id="explainer-repetition">
@@ -577,7 +577,7 @@
 <li>Not more than 10 phrases of five words said by two text blocks of a page, or by two exercises of one type. Repeating in another part (text, then task, then table) is a way to teach: do it on purpose, to deepen it differently.</li>
 </ul>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-repetition.ts"><code>check/rules/explainer-repetition.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-repetition.ts"><code>check/rules/explainer-repetition.ts</code></a>.</p>
 </section>
 
 <section id="explainer-text-load">
@@ -589,7 +589,7 @@
 <li>A reading text (Lesestück) the page is about is no explainer text. Put the comment line <code># reading-text</code> directly above its block, or above a section for every block in it; it then counts apart, with its own limit of 600 words. The comment is no field: the runtime ignores it.</li>
 </ul>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-text-load.ts"><code>check/rules/explainer-text-load.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-text-load.ts"><code>check/rules/explainer-text-load.ts</code></a>.</p>
 </section>
 
 <section id="explainer-visual">
@@ -600,7 +600,7 @@
 <li>At least half of the pages have something to look at besides tables and text: a figure, formula, code, quote, timeline, video or component.</li>
 </ul>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-visual.ts"><code>check/rules/explainer-visual.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-visual.ts"><code>check/rules/explainer-visual.ts</code></a>.</p>
 </section>
 
 <section id="explore-before-code">
@@ -1224,6 +1224,14 @@
 <div>
 <ul>
 <li>Built-in blocks and exercises first. A component only for what none can express; say why in the plan.</li>
+</ul>
+<p><code>lernapps check</code> (<code>validate.mjs</code>) counts on each page (the full rules: skill <code>lernapps-explainer</code>, <code>references/rules.md</code>):</p>
+<ul>
+<li><code>explainer-text-load</code>: at most 350 words to read and 350 in tasks and feedback, at most 4 text blocks in a row, a figure, table or exercise within the first 4 blocks; a reading text counts apart (600 words).</li>
+<li><code>explainer-interaction</code>: at least four exercises, not three quarters or more guessable choices, not all of one kind.</li>
+<li><code>explainer-repetition</code>: each thing once; repeat on purpose in another form (text, task, table) to deepen it.</li>
+<li><code>explainer-page-variety</code>: from four pages on, no one set of exercise kinds on half of the pages or more.</li>
+<li><code>explainer-visual</code>: half of the pages or more have a figure, formula, code, quote, timeline, video or component.</li>
 </ul>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
