@@ -364,6 +364,8 @@ test("the reading path of an explainer stays within its budget", () => {
   // path had about 144 000 characters, with the entry schema read in Explore. Raise the budget only with a reason;
   // a text that grows makes room by moving what a finding can name into a reference read on demand.
   // Raised from 113 000 for the subject check: trivial exercises got past every check (`exercise-needs-the-page`).
+  // Raised from 115 000 for the schema types of app-templates 0.39 to 0.41, which the skill generates: the 3D model of a
+  // labelled figure (model, node, at) and the author of an image's credit.
   const skill = (group: string, name: string, ...references: string[]) =>
     ["SKILL.md", ...references.map((reference) => `references/${reference}`)].map(
       (path) => `skills/${group}/${name}/${path}`,
@@ -390,7 +392,7 @@ test("the reading path of an explainer stays within its budget", () => {
     expect(plan, `the plan of the explainer loads ${name}`).toContain(`\`${name}\``);
   }
   const characters = plan.length + path.reduce((sum, file) => sum + read(file).length, 0);
-  expect(characters).toBeLessThanOrEqual(115_000);
+  expect(characters).toBeLessThanOrEqual(115_500);
 });
 
 test("AGENTS.md holds every process rule of workflow-rules.md, as the table scripts/agents-md.ts writes", async () => {
