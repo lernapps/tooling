@@ -633,9 +633,15 @@ function hookScope(part: "pre-commit" | "pre-push"): { skip: string } | { site: 
     part === "pre-commit" ? classify(stagedFiles(), rules) : classifyPush(pushedFiles(readStdin()), rules);
   if (scope === "all") return undefined;
   const site = SITE_CHECK[rules.kind];
-  if (scope === "docs" && part === "pre-push" && site !== undefined) return { site };
+  if ((scope === "docs" || scope === "entries") && part === "pre-push" && site !== undefined) return { site };
   const what =
-    scope === "none" ? "the plan only" : rules.kind === "app" ? "docs, which an app does not bundle" : "docs";
+    scope === "none"
+      ? "the plan only"
+      : scope === "entries"
+        ? "entries, which an app does not bundle"
+        : rules.kind === "app"
+          ? "docs, which an app does not bundle"
+          : "docs";
   return {
     skip: `lernapps check --${part}: nothing to check, the change is ${what} (${scope}: ${reason})`,
   };

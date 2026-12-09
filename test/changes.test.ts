@@ -108,6 +108,52 @@ describe("the classifier", () => {
       expect(runs("all", kind)).toEqual({ code: true, site: true });
     }
   });
+
+  const catalog: Rules = { ...DEFAULTS.site, entries: ["entries/*.yaml"] };
+
+  test("entries: only entries, docs and the plan, in a repo that names its entries, is entries", () => {
+    expect(scope(["entries/musik.yaml"], catalog)).toBe("entries");
+    expect(scope(["entries/musik.yaml", "entries/klima.yaml", ".vibe/plan.md"], catalog)).toBe("entries");
+    expect(scope(["entries/musik.yaml", "docs/a.md"], catalog)).toBe("entries");
+    expect(classify(["entries/musik.yaml"], catalog).reason).toContain("only entries");
+  });
+
+  test("entries: one other path makes it all, also a deeper or another kind of file in the folder", () => {
+    for (const other of [
+      "src/main.ts",
+      "package.json",
+      "entries/sub/x.yaml",
+      "entries/README.md",
+      "schemas/entry.js",
+    ]) {
+      expect(scope(["entries/musik.yaml", other], catalog), other).toBe("all");
+    }
+    expect(classify(["entries/musik.yaml", "src/a.ts"], catalog).reason).toBe(
+      "src/a.ts is neither plan nor docs nor an entry",
+    );
+  });
+
+  test("entries: the exceptions of a repo (all) win, and the plan and docs alone stay none and docs", () => {
+    const exception: Rules = { ...catalog, all: ["entries/typonaut.yaml"] };
+    expect(scope(["entries/typonaut.yaml"], exception)).toBe("all");
+    expect(scope(["entries/musik.yaml", "entries/typonaut.yaml"], exception)).toBe("all");
+    expect(scope([".vibe/plan.md"], catalog)).toBe("none");
+    expect(scope(["docs/a.md"], catalog)).toBe("docs");
+  });
+
+  test("entries: without declared entries a path in entries/ is all, as before", () => {
+    for (const kind of ["app", "tooling", "site"] as const) {
+      expect(DEFAULTS[kind].entries).toEqual([]);
+      expect(scope(["entries/musik.yaml"], DEFAULTS[kind])).toBe("all");
+    }
+    expect(classify(["entries/musik.yaml"], DEFAULTS.site).reason).toBe("entries/musik.yaml is neither plan nor docs");
+  });
+
+  test("entries: the site runs, the code does not; an app has no site, so nothing runs", () => {
+    expect(runs("entries", "site")).toEqual({ code: false, site: true });
+    expect(runs("entries", "tooling")).toEqual({ code: false, site: true });
+    expect(runs("entries", "app")).toEqual({ code: false, site: false });
+  });
 });
 
 /** A folder with the given files. */
@@ -154,6 +200,14 @@ describe("the default map per kind and the exceptions in package.json", GIT, () 
     expect(classify(["docs/generated/api.md"], rules).reason).toContain("lernapps.changes.all");
   });
 
+  test("a repo names its entries: the patterns are added to the rules, none by default", () => {
+    const dir = folder({
+      "package.json": manifest({ name: "x", lernapps: { changes: { entries: ["entries/*.yaml"] } } }),
+    });
+    expect(loadRules(dir).entries).toEqual(["entries/*.yaml"]);
+    expect(loadRules(folder({ "package.json": manifest({ name: "x" }) })).entries).toEqual([]);
+  });
+
   test("a malformed configuration is an error that says what to fix", () => {
     const cases: [unknown, string][] = [
       ["yes", "lernapps: an object"],
@@ -162,6 +216,8 @@ describe("the default map per kind and the exceptions in package.json", GIT, () 
       [{ changes: { kind: "library" } }, "kind: one of app, tooling, site"],
       [{ changes: { none: "notes/**" } }, "none: a list of path patterns"],
       [{ changes: { docs: [""] } }, "non-empty string"],
+      [{ changes: { entries: "entries/*.yaml" } }, "entries: a list of path patterns"],
+      [{ changes: { entries: ["/entries/*.yaml"] } }, "relative to the repo root"],
       [{ changes: { all: ["../other/**"] } }, 'all: "../other/**" must be relative'],
       [{ changes: { none: ["!src/**"] } }, "not negated"],
       [{ changes: { none: ["/abs/**"] } }, "relative to the repo root"],
@@ -279,16 +335,68 @@ describe("where the changed files come from", GIT, () => {
     expect(eventFiles({}, dir)).toBeUndefined();
   });
 
-  test("a shallow clone, as actions/checkout makes it, is deepened once for the commit before a push", () => {
+  /**
+   * A clone as actions/checkout makes it with fetch-depth 1: the commit `at` alone, though the remote has every branch
+   * (the default refspec stays). The remote also has a branch like a site's gh-pages, with a commit of its own.
+   */
+  function shallowClone(remote: string, at: string): string {
+    const clone = join(tempDir("shallow"), "clone");
+    mkdirSync(clone);
+    git(clone, "init", "--quiet", "--initial-branch=main");
+    git(clone, "remote", "add", "origin", `file://${remote}`);
+    git(clone, "fetch", "--quiet", "--no-tags", "--depth=1", "origin", `+${at}:refs/remotes/origin/main`);
+    git(clone, "checkout", "--quiet", "--force", "-B", "main", "refs/remotes/origin/main");
+    expect(git(clone, "rev-parse", "--is-shallow-repository")).toBe("true");
+    return clone;
+  }
+  const has = (clone: string, sha: string) => run("git", ["cat-file", "-e", `${sha}^{commit}`], clone).code === 0;
+
+  test("a shallow clone gets for a push the two commits, not the other branches (the site's gh-pages)", () => {
     const { dir, remote } = repo();
     const before = commit(dir, { "src/main.ts": "export {};\n" });
     const after = commit(dir, { ".vibe/plan.md": "# Plan\n\nshallow\n" });
     git(dir, "push", "--quiet", "--no-verify", "origin", "main");
-    const clone = join(tempDir("shallow"), "clone");
-    ok("git", ["clone", "--quiet", "--depth", "1", `file://${remote}`, clone], repoRoot);
-    expect(git(clone, "rev-parse", "--is-shallow-repository")).toBe("true");
+    git(dir, "switch", "--quiet", "--orphan", "gh-pages");
+    const pages = commit(dir, { "pr-preview/pr-1/index.html": "<!doctype html>\n" });
+    git(dir, "push", "--quiet", "--no-verify", "origin", "gh-pages");
+    const clone = shallowClone(remote, after);
+    expect(has(clone, before)).toBe(false);
     expect(rangeFiles(before, after, false, clone)).toEqual([".vibe/plan.md"]);
-    expect(git(clone, "rev-parse", "--is-shallow-repository")).toBe("false");
+    expect(has(clone, before)).toBe(true);
+    expect(has(clone, pages)).toBe(false);
+    expect(git(clone, "rev-parse", "--is-shallow-repository")).toBe("true"); // the history stays cut
+  });
+
+  test("a shallow clone gets for a pull request the history of the two commits until the merge base, nothing else", () => {
+    const { dir, remote } = repo();
+    git(dir, "switch", "--quiet", "-c", "work");
+    commit(dir, { "docs/a.md": "# A\n" });
+    const head = commit(dir, { "docs/b.md": "# B\n" });
+    git(dir, "push", "--quiet", "--no-verify", "origin", "work");
+    git(dir, "switch", "--quiet", "main");
+    for (let i = 0; i < 5; i++) commit(dir, { "src/main.ts": `export const n = ${i};\n` }); // main moved on
+    const base = commit(dir, { "src/other.ts": "export {};\n" });
+    git(dir, "push", "--quiet", "--no-verify", "origin", "main");
+    git(dir, "switch", "--quiet", "--orphan", "gh-pages");
+    const pages = commit(dir, { "pr-preview/pr-1/index.html": "<!doctype html>\n" });
+    git(dir, "push", "--quiet", "--no-verify", "origin", "gh-pages");
+    const clone = shallowClone(remote, head);
+    expect(rangeFiles(base, head, true, clone)).toEqual(["docs/a.md", "docs/b.md"]);
+    expect(has(clone, pages)).toBe(false);
+  });
+
+  test("a shallow clone cannot get a commit the remote no longer has (a force push): not known", () => {
+    const { dir, remote } = repo();
+    const after = commit(dir, { ".vibe/plan.md": "# Plan\n\nshallow\n" });
+    git(dir, "push", "--quiet", "--no-verify", "origin", "main");
+    const clone = shallowClone(remote, after);
+    expect(rangeFiles("1".repeat(40), after, false, clone)).toBeUndefined();
+  });
+
+  test("a clone that is not shallow is not fetched from: an unknown commit stays unknown", () => {
+    const { dir } = repo();
+    const head = git(dir, "rev-parse", "HEAD");
+    expect(rangeFiles("1".repeat(40), head, false, dir)).toBeUndefined();
   });
 });
 
@@ -330,6 +438,34 @@ describe("lernapps changes", GIT, () => {
     );
     expect(result.stdout).toMatch(/^none\n::notice title=lernapps changes::change scope none: nothing to build/);
     expect(readFileSync(join(work, "output"), "utf8")).toBe("scope=none\nkind=app\ncode=false\nsite=false\n");
+  });
+
+  test("--ci for a listing: scope entries, the site runs and the tests of the code do not", () => {
+    const { dir } = repo();
+    const config = {
+      name: "catalog",
+      lernapps: { changes: { kind: "site", entries: ["entries/*.yaml"], all: ["entries/fixture.yaml"] } },
+    };
+    const before = commit(dir, { "package.json": manifest(config), "entries/fixture.yaml": "id: fixture\n" });
+    const outputs = (files: Record<string, string>) => {
+      const after = commit(dir, files);
+      const work = tempDir("ci");
+      writeFileSync(join(work, "event.json"), JSON.stringify({ before: git(dir, "rev-parse", `${after}~1`), after }));
+      writeFileSync(join(work, "output"), "");
+      const env = [`GITHUB_EVENT_NAME=push`, `GITHUB_EVENT_PATH=${join(work, "event.json")}`];
+      ok("env", [...env, `GITHUB_OUTPUT=${join(work, "output")}`, "node", main, "--ci"], dir);
+      return readFileSync(join(work, "output"), "utf8");
+    };
+    expect(before).not.toBe("");
+    const listing = outputs({ "entries/musik.yaml": "id: musik\n" });
+    expect(listing).toContain("scope=entries");
+    expect(listing).toContain("code=false");
+    expect(listing).toContain("site=true");
+    const exception = outputs({ "entries/fixture.yaml": "id: fixture\nchanged: true\n" });
+    expect(exception).toContain("scope=all");
+    expect(exception).toContain("code=true");
+    const mixed = outputs({ "entries/klima.yaml": "id: klima\n", "src/main.ts": "export const x = 1;\n" });
+    expect(mixed).toContain("scope=all");
   });
 
   test("a malformed configuration exits 1 with what to fix; two sources are a usage error", () => {

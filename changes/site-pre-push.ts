@@ -43,7 +43,7 @@ export function steps(scope: Scope, cwd: string, check = "check"): Step[] {
   if (scope === "none") return [];
   const npm = (script: string): Step => [`npm run ${script}`, ["npm", "run", "--silent", script]];
   const site = [npm("build"), npm(check)];
-  if (scope === "docs" || scripts(cwd)[PRE_PUSH_TESTS] === undefined) return site;
+  if (scope === "docs" || scope === "entries" || scripts(cwd)[PRE_PUSH_TESTS] === undefined) return site;
   return [...site, npm(PRE_PUSH_TESTS)];
 }
 
