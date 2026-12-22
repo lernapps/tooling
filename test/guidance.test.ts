@@ -369,6 +369,8 @@ test("the reading path of an explainer stays within its budget", () => {
   // had 111 037): the rules `lernapps check` counts are read on demand in skill `lernapps-explainer`, the credit of a
   // block is one generated type, what the build says about a self-assessment is a reference, and the plan navigates
   // instead of repeating its skills and AGENTS.md.
+  // Raised from 111 500 to 112 600: writing for understanding (`explainer-understandable`), one sub-agent per chapter
+  // (`explainer-agent-per-chapter`) and the three questions of the learner check.
   const skill = (group: string, name: string, ...references: string[]) =>
     ["SKILL.md", ...references.map((reference) => `references/${reference}`)].map(
       (path) => `skills/${group}/${name}/${path}`,
@@ -395,7 +397,7 @@ test("the reading path of an explainer stays within its budget", () => {
     expect(plan, `the plan of the explainer loads ${name}`).toContain(`\`${name}\``);
   }
   const characters = plan.length + path.reduce((sum, file) => sum + read(file).length, 0);
-  expect(characters).toBeLessThanOrEqual(111_500);
+  expect(characters).toBeLessThanOrEqual(112_600);
 });
 
 test("AGENTS.md holds every process rule of workflow-rules.md, as the table scripts/agents-md.ts writes", async () => {
