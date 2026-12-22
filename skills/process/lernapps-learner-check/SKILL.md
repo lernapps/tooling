@@ -15,7 +15,7 @@ a word used before its page, an exercise that gives its answer away. Someone has
 |---|---|---|
 | One page | the pattern page, before you show it to the creator; again after a change to a shared component | [references/page.md](references/page.md) |
 | The whole app | once, at the end of Code, when every page exists | [references/whole-app.md](references/whole-app.md) |
-| The subject | with each of the two, by a second sub-agent | [references/subject.md](references/subject.md) |
+| The subject | with each of the two, by a second sub-agent; in an increment, each changed chapter | [references/subject.md](references/subject.md) |
 
 ## Steps
 

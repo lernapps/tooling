@@ -11,6 +11,7 @@ Die Regeln aus Runde 2 der Physik-Explainer (lernapps/apps#376) dauerhaft in die
 - Quelle: `.vibe/physik-runde-2-regeln.md` in lernapps/apps (Branch claude/ecstatic-clarke-ymebg0).
 
 ## Notes
+- Owner-Einwand (2026-12-22): hard-exercises.md doppelt bestehende Regeln. Befund: Doppelt sind Optionen gleich lang (`quiz-plausible-options`), Rückmeldung ohne Lösung (`quiz-feedback-explains`), leicht → schwer (`explainer-exercise-progression`), ohne Seite lösbar (`exercise-needs-the-page`, learner-check `subject.md`), ratbare Auswahl (`explainer-interaction`), Property-Test generated (`lernapps-explainer/references/exercises.md`), IDs bleiben (`structure.md`). Neu sind nur: naive Löser mit 70/30-%-Test, Falle erst lehren, Sperre nur nach richtiger Antwort, Fachprüfung jedes geänderten Kapitels, physikspezifisch Zeiger/Werte in der Zeichnung. Owner: „Ja verteilen“. Umgesetzt: hard-exercises.md gestrichen; naive Löser → `lernapps-explainer/references/exercises.md`; Falle erst lehren → `exercise-needs-the-page`; ≥ 4 Antworten bei generated-Auswahl → `quiz-plausible-options`; Sperre nur nach richtiger Antwort → `success.md`; Fachprüfung je geändertem Kapitel → learner-check; Zeiger und Werte in der Zeichnung → `physics.md` (dort auch Dichte-Beispiel ohne 2-Antworten-Auswahl). guidance-Tests 163 grün, Budget eingehalten.
 - `npm run check` grün (371 s; lang wegen Netz in der Sandbox). Zwei e2e-Tests liefen nach 59 s in eine Zeitgrenze; nicht geprüft, ob das auch auf main so ist.
 
 ## Explore
