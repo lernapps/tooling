@@ -22,6 +22,17 @@ that practises something other than what its page explains, or one whose solutio
 check their answer; a task that shows several representations at once. Name the page and the exercise. Not here:
 content of a later page (`explainer-one-step`), the order of the exercises (`explainer-exercise-progression`).
 
+## Understandable before short
+
+```rubric
+id: explainer-understandable
+```
+
+Read every page as a learner of its grade would. A finding: two statements side by side whose connection stays open, a
+paragraph with several ideas, a "Merke" box or highlight that only hints or brings something new, a table, map or
+diagram without a sentence that says which question it answers, one thing under two names. Quote it and give a clearer
+version, longer where needed.
+
 ## Typical mistakes, diagnosed
 
 ```rubric

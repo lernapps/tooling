@@ -17,6 +17,8 @@
 
 - [ ] Add to "Content method" one line per page, as "Engagement" of skill `lernapps-explainer-design` says: the
       opening task, the change of activity, the reward, the story.
+- [ ] Load skill `lernapps-content-growth`. After the pattern, plan one Code task per chapter, each for its own
+      sub-agent (`explainer-agent-per-chapter`).
 
 ## content-method
 

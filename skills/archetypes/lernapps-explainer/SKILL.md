@@ -73,6 +73,23 @@ blocks:
 
 A new page is listed in `pages` of its `chapter.yaml`, a new chapter in `chapters` of `src/app.yaml`.
 
+## `explainer-understandable`: Understandable before short
+
+```rule
+id: explainer-understandable
+scope: archetype:explainer
+severity: hint
+```
+
+Read this before the first text. Plain does not mean short: rather two clear sentences more than one dense one that
+drops the connection.
+
+- Two statements side by side say how they belong together (weil, deshalb, trotzdem). Right means the connection is
+  right, not that many numbers and names are there.
+- One idea per paragraph. A "Merke" box or a highlight sums up what was explained; it brings nothing new.
+- Before a table, map or diagram, one sentence says which question it answers.
+- One thing has one name on every page.
+
 ## Before the first page
 
 These fail the build or `lernapps check` (`validate.mjs`) most often. Each line says what to write instead.
