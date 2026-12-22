@@ -81,14 +81,13 @@ scope: archetype:explainer
 severity: hint
 ```
 
-Read this before the first text. Plain does not mean short: rather two clear sentences more than one dense one that
-drops the connection.
+Before the first text. Plain is not short: add a sentence rather than drop a connection.
 
-- Two statements side by side say how they belong together (weil, deshalb, trotzdem). Right means the connection is
-  right, not that many numbers and names are there.
-- One idea per paragraph. A "Merke" box or a highlight sums up what was explained; it brings nothing new.
-- Before a table, map or diagram, one sentence says which question it answers.
-- One thing has one name on every page.
+- Link neighbouring statements: weil, deshalb, trotzdem.
+- Give each paragraph one idea.
+- Sum up in "Merke" boxes and highlights; add nothing new there.
+- Before each table, map or diagram, write the question it answers.
+- Call one thing by one name on every page.
 
 ## Before the first page
 

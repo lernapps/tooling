@@ -28,10 +28,9 @@ content of a later page (`explainer-one-step`), the order of the exercises (`exp
 id: explainer-understandable
 ```
 
-Read every page as a learner of its grade would. A finding: two statements side by side whose connection stays open, a
-paragraph with several ideas, a "Merke" box or highlight that only hints or brings something new, a table, map or
-diagram without a sentence that says which question it answers, one thing under two names. Quote it and give a clearer
-version, longer where needed.
+Read every page as a learner of its grade. A finding: an open connection between statements, several ideas in one
+paragraph, a "Merke" box that hints or adds something new, a table, map or diagram without its question, two names
+for one thing. Quote it and write the fix.
 
 ## Typical mistakes, diagnosed
 

@@ -29,9 +29,9 @@ scope: archetype:explainer
 severity: hint
 ```
 
-- Where your harness has sub-agents, each chapter of an explainer is written or reworked by its own sub-agent, so that
-  its context stays small. You coordinate and do not read the chapter files yourself.
-- The pattern page comes first and is yours; then one sub-agent per chapter, with the brief below.
+- Build the pattern page yourself.
+- Then, if your harness has sub-agents, give each chapter to its own, with the brief below, also for rework.
+- Coordinate only; do not read the chapter files.
 
 ## Parallel slices
 
