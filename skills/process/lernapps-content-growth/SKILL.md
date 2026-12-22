@@ -1,6 +1,6 @@
 ---
 name: lernapps-content-growth
-description: Use in Plan of a lernapps.net explainer, and of an increment that adds several competencies, chapters, pages, rounds or questions to a published app. How to cut the work into slices, one per competency, and which slices sub-agents can write in parallel without touching each other's files. For every archetype.
+description: Use in Plan of an increment that adds several competencies, chapters, pages, rounds or questions to a published lernapps.net app. How to cut the work into slices, one per competency, and which slices sub-agents can write in parallel without touching each other's files. For every archetype.
 license: MIT
 ---
 
@@ -20,18 +20,6 @@ Each slice is one Code task and ends in one commit:
 
 - A new chapter or round: its slices in the order of the guide's procedure.
 - The procedure no longer fits → its fix is part of the slice that shows it (`app-content-matches`).
-
-## `explainer-agent-per-chapter`: One sub-agent per chapter
-
-```rule
-id: explainer-agent-per-chapter
-scope: archetype:explainer
-severity: hint
-```
-
-- Build the pattern page yourself.
-- Then, if your harness has sub-agents, give each chapter to its own, with the brief below, also for rework.
-- Coordinate only; do not read the chapter files.
 
 ## Parallel slices
 

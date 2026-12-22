@@ -89,6 +89,17 @@ Before the first text. Plain is not short: add a sentence rather than drop a con
 - Before each table, map or diagram, write the question it answers.
 - Call one thing by one name on every page.
 
+## `explainer-agent-per-chapter`: One sub-agent per chapter
+
+```rule
+id: explainer-agent-per-chapter
+scope: archetype:explainer
+severity: hint
+```
+
+After the pattern page, if your harness has sub-agents: give each chapter to its own, also for rework. Hand it the
+content guide, this skill, its competencies and its files. Shared files stay yours; do not read its chapter files.
+
 ## Before the first page
 
 These fail the build or `lernapps check` (`validate.mjs`) most often. Each line says what to write instead.
