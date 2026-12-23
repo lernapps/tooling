@@ -132,7 +132,7 @@
   },
   "devDependencies": {
     "@doctc/arc42": "0.38.0",
-    "@lernapps/site": "github:lernapps/lernapps.github.io#ea1201e29038feed41f7a0b1b9674a3dded6f818",
+    "@lernapps/site": "github:lernapps/lernapps.github.io#c3b90f36e435b8c8a9e61ed32316fc6a9a88bb23",
     "@types/node": "26.6.12",
     "ajv": "8.20.0",
     "vite-plus": "1.4.0"
