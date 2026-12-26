@@ -4,7 +4,7 @@
 - Prose: restricted Markdown: paragraphs, `**bold**`, `*italics*`, lists, links, line breaks, `$…$`.
 - No headings (use `section`), HTML, images, code, quotes, tables in Markdown: each has its block.
 - App-internal links start with `/` (`/prozent/grundwert/#regel`); the build checks them.
-- Other block types: quiz's six types (`question-types.md`), `generated` and `open-task` (`exercises.md`),
+- Other block types: quiz's seven types (`question-types.md`), `generated` and `open-task` (`exercises.md`),
   `vocabulary`, `language-task` and `speaking-task` (`language-tasks.md`), `vue-component` (`components.md`).
 
 <!-- schema: blocks (written by scripts/schema-refs.ts) -->

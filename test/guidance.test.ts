@@ -371,6 +371,10 @@ test("the reading path of an explainer stays within its budget", () => {
   // instead of repeating its skills and AGENTS.md.
   // Raised from 111 500 to 112 600: writing for understanding (`explainer-understandable`), one sub-agent per chapter
   // (`explainer-agent-per-chapter`) and the three questions of the learner check.
+  // Raised from 112 600 to 116 900: the question type `categorization` with how to choose categories
+  // (`quiz-clean-categories`), a concrete open task with its example (`explainer-open-points`), and what 31 German
+  // explainers got wrong with every check passed: no reason for the page, one thing explained four times, answers that
+  // stand out.
   const skill = (group: string, name: string, ...references: string[]) =>
     ["SKILL.md", ...references.map((reference) => `references/${reference}`)].map(
       (path) => `skills/${group}/${name}/${path}`,
@@ -397,7 +401,7 @@ test("the reading path of an explainer stays within its budget", () => {
     expect(plan, `the plan of the explainer loads ${name}`).toContain(`\`${name}\``);
   }
   const characters = plan.length + path.reduce((sum, file) => sum + read(file).length, 0);
-  expect(characters).toBeLessThanOrEqual(112_600);
+  expect(characters).toBeLessThanOrEqual(116_900);
 });
 
 test("AGENTS.md holds every process rule of workflow-rules.md, as the table scripts/agents-md.ts writes", async () => {

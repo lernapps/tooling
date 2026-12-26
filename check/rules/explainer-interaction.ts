@@ -1,5 +1,6 @@
 // A page with few exercises, whose exercises are all of one kind, or are all choices a learner can guess, is static. A
-// component, a generated task, a language task, a speaking task, an ordering or a matching asks for more
+// component, a generated task, a language task, a speaking task, an ordering, a matching or a
+// categorization asks for more
 // (check/explainer-structure.ts).
 // It needs the app's repo, with `format: 2` in src/app.yaml.
 import type { Check } from "../check.ts";
@@ -16,7 +17,7 @@ export const MIN_EXERCISES = 3;
 export const MAX_CHOICE_SHARE = 0.75;
 
 const FIX =
-  "Let learners do more than tick, and enough: at least four tasks, e.g. a generated task, a number, an ordering or matching, a language task, a figure to label, or a component, in varied kinds";
+  "Let learners do more than tick, and enough: at least four tasks, e.g. a generated task, a number, an ordering, matching or categorization, a language task, a figure to label, or a component, in varied kinds";
 
 export default {
   id: "explainer-interaction",

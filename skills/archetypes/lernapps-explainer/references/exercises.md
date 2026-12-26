@@ -7,7 +7,7 @@
 
 ## Questions
 
-- `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`: exact fields in
+- `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`, `categorization`: exact fields in
   `references/question-types.md` of skill `lernapps-content-questions`. After a wrong answer the page shows every
   option's `info`.
 

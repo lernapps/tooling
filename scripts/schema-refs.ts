@@ -554,7 +554,7 @@ export const SECTIONS: readonly SchemaSection[] = [
   {
     id: "question-types",
     file: "skills/content/lernapps-content-questions/references/question-types.md",
-    blockTypes: ["single-choice", "multiple-choice", "true-false", "number", "ordering", "matching"],
+    blockTypes: ["single-choice", "multiple-choice", "true-false", "number", "ordering", "matching", "categorization"],
     render: (reg) => {
       const qBlock = (defName: string, tsName: string, blockType: string | string[]): string =>
         renderBlockDef(reg, reg.question, defName, tsName, blockType).replace(" = ", " = QuestionBase & ");
@@ -570,6 +570,7 @@ export const SECTIONS: readonly SchemaSection[] = [
         qBlock("number", "NumberQuestion", "number"),
         qBlock("ordering", "Ordering", "ordering"),
         qBlock("matching", "Matching", "matching"),
+        qBlock("categorization", "Categorization", "categorization"),
       ].join("\n");
     },
   },

@@ -40,7 +40,7 @@ Four steps, each a section below: decide whether a chapter has one, choose its e
 - Read each content page's competency under "Notes" ("Ich kann …"). No "Notes": take it from the page's title,
   description and rule. Ask the exercises that check it best.
 - Prefer what draws a new task in each run: `generated`, or an exercise component (a `vue-component` block whose
-  component emits an answer, by its anchor). Then `number`, `ordering`, `matching`, `multiple-choice`,
+  component emits an answer, by its anchor). Then `number`, `categorization`, `ordering`, `matching`, `multiple-choice`,
   `single-choice`. A content page asked only by exercises that can be guessed (`true-false`, a `single-choice` or a
   small `matching`) gives a weak result: add a `generated`, a component or a `number` one of the same page.
 - Each must be clear without its page: no "wie im Beispiel oben", no figure that stands elsewhere on the page. A

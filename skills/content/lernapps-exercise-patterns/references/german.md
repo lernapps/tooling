@@ -9,7 +9,7 @@
 |---|---|---|
 | Notice, then explain | two versions of one text that differ in one thing; what changes for the reader? | `quote` or `text`; `single-choice` on the effect; then the explanation of this very text |
 | Test a form (replace, move, leave out, ask) | a sentence; do the test, then decide | `generated` with the tested sentence as `steps`; `single-choice` whose `info` shows the test |
-| Sort by one feature | words or sentences and 3 to 5 categories of one kind | CATEGORIES |
+| Sort by one feature | words or sentences and 3 to 5 categories of one kind | `categorization` |
 | Rewrite | a sentence for another reader or in another style; which version keeps the meaning? | `single-choice` with one typical mistake per wrong version; then `open-task` |
 | Find evidence | a text; mark or pick the place that supports a statement | marking exercise of an annotated text; `single-choice` on quotations |
 | Judge a borderline case | a case in which two rules or readings meet; decide and say why | `single-choice` with reasons as options |

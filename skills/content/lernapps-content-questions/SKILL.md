@@ -1,6 +1,6 @@
 ---
 name: lernapps-content-questions
-description: Use in Code whenever you write or review questions with options and feedback for a lernapps.net app - the question bank of a quiz, or the quiz-type exercises of an explainer. The fields of the six question types, and how to write one clear question, options a learner could believe, feedback that explains, further reading, numbers with unit and rounding, and how to check every fact.
+description: Use in Code whenever you write or review questions with options and feedback for a lernapps.net app - the question bank of a quiz, or the quiz-type exercises of an explainer. The fields of the seven question types, and how to write one clear question, options a learner could believe, feedback that explains, further reading, numbers with unit and rounding, and how to check every fact.
 license: MIT
 ---
 
@@ -58,6 +58,24 @@ severity: warning
   letter, a signal word or its length. Count it in a test when you generate or write many.
 - Options alike in length and form. No "Alle genannten", "Keine davon" or jokes. Three or four options; a `generated` choice four or more.
 
+## `quiz-clean-categories`: Categories of one kind, each item in one
+
+```rule
+id: quiz-clean-categories
+scope: [archetype:quiz, archetype:explainer]
+severity: warning
+```
+
+- All categories answer the same question, the `criterion`. "Hunger", "Paris" and "1789" are a cause, a place and a
+  time: an item fits several, and learners guess labels.
+- Try every item in every category, by what the page taught. Fits two: change the item, or make the overlap the topic
+  (`alsoAccepted`, and the text says that an item may fit two).
+- In mathematics the definition decides, and it may allow two at once (a right-angled isosceles triangle). In
+  languages, history or biology you decide: check each item against a source.
+- A category is a word or short phrase that fits several items and describes none in particular.
+- With two categories a wrong answer tells the right one: rather three that fit, or `true-false`. Never invent a
+  category to fill up.
+
 ## `quiz-feedback-explains`: Background and explanation say why
 
 ```rule
@@ -89,8 +107,6 @@ severity: warning
   where a source adds something to exactly this question that the explanation does not say, e.g. the article on the
   very term or event asked about, best the German Wikipedia (`https://de.wikipedia.org/wiki/...`).
 - `title` names the page ("Uluru (Wikipedia)").
-- No page of its own (a term like "Wortgleichung"): the page that fits best, preferably the one the question's facts
-  came from. Never no link: the schema requires one, in a quiz and for a question of an explainer.
 - Never the learning map of lernapps.net (`https://lernapps.net/apps/map/…`): it is an index of competencies, no
   source on this question, and the build rejects it.
 - A general article on the subject adds nothing ("Französische Sprache" for any question about French): leave the
@@ -132,7 +148,8 @@ severity: hint
 ```
 
 - One fact among things of a kind: `single-choice`; several facts: `multiple-choice`; estimate a size: `number`;
-  compare sizes or dates: `ordering`; connect: `matching`; judge a statement: `true-false`.
+  compare sizes or dates: `ordering`; join each entry with its one partner: `matching`;
+  sort several things by one feature: `categorization`, never a `matching` that repeats its right side; judge a statement: `true-false`.
 - Mix the types. The type must accept every answer the text allows (`ordering` only for a fixed order).
 
 ## `quiz-answers-checked`: Check every fact

@@ -37,6 +37,7 @@ license: MIT
 | The learner can … | Pattern |
 |---|---|
 | compute, convert, estimate | a computed task with unit; typical mistakes diagnosed; numbers drawn where possible |
+| classify, distinguish | sort things into categories of one kind (`categorization`), then a borderline case |
 | assign, name, recognise | match pairs, or pick one of things of the same kind |
 | order, compare | put items in order by size, date or step |
 | judge, decide | true or false with the reason in the feedback, or pick the right statement |
