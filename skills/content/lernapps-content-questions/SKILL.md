@@ -53,6 +53,9 @@ severity: warning
 ```
 
 - Wrong options are real things of the same kind (a river for a river), with true background.
+- The right answer does not stand out: across a page or round it is not mostly the longest, not mostly in one place,
+  and the number of right options in `multiple-choice` varies. A `generated` task does not give it away by a capital
+  letter, a signal word or its length. Count it in a test when you generate or write many.
 - Options alike in length and form. No "Alle genannten", "Keine davon" or jokes. Three or four options; a `generated` choice four or more.
 
 ## `quiz-feedback-explains`: Background and explanation say why

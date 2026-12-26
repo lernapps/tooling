@@ -85,7 +85,8 @@ Before the first text. Plain is not short: add a sentence rather than drop a con
 
 - Link neighbouring statements: weil, deshalb, trotzdem.
 - Give each paragraph one idea.
-- Sum up in "Merke" boxes and highlights; add nothing new there.
+- Explain in one running text. At most one "Merke" box per page: one sentence to keep, nothing new, no second
+  explanation.
 - Before each table, map or diagram, write the question it answers.
 - Call one thing by one name on every page.
 

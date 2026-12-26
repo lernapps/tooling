@@ -46,8 +46,8 @@ license: MIT
 - Read the patterns of your subject before you choose: [mathematics](references/mathematics.md),
   [physics](references/physics.md), [chemistry](references/chemistry.md),
   [biology and geography](references/biology-geography.md), [history](references/history.md),
-  [computer science](references/computer-science.md), [foreign languages](references/foreign-languages.md). Another
-  subject: the one closest to it.
+  [computer science](references/computer-science.md), [foreign languages](references/foreign-languages.md),
+  [German as the school's own language](references/german.md). Another subject: the one closest to it.
 - Explainer: read [references/page-structures.md](references/page-structures.md) when you plan the sections of a
   page; any archetype with figures: [references/figures.md](references/figures.md), for a story with drawn children
   the template [references/story-characters.svg](references/story-characters.svg).
@@ -73,6 +73,8 @@ license: MIT
 - The figure shows what is given, never the answer.
 - Numbers fit the story; units are named; rounding is said.
 - Wrong options and mistakes are real ones, each with a reason.
+- Mistakes and weaknesses are spread over the names in the tasks: no gender and no name of one origin always gets
+  them. Made-up groups carry no motif from the persecution of real ones.
 - Every figure works at 360 px and has a text alternative (`usable-at-360px`, `accessible`).
 
 ## `exercise-needs-the-page`: No exercise without the page

@@ -49,7 +49,8 @@ id: explainer-open-points
 ```
 
 Read every `open-task` with the sections its points name. A finding: a point that is not in the named section or not
-in the material at all; a point a learner cannot check with yes or no; points that miss what a good answer needs; a
+in the material at all; a point a learner cannot check with yes or no; a content point that names a quality ("gut begründet") instead
+of what must be in the answer for this material; a task without a situation or without the material it asks about; points that miss what a good answer needs; a
 model answer that lacks a point or is not in the words of the class.
 
 ## Scope matches the pages
@@ -160,9 +161,10 @@ gets stuck or is misled. Level 1: a learner gets there with a detour or a guess.
 id: explainer-page-goal
 ```
 
-Unit: a page. 2: near its start the page says what learners will be able to do after it and how it builds on the page
-before (or on what they know); its exercises check that. 1: one of the two is missing, or the exercises check
-something else. 0: neither. Quote the sentence. Not here: how the page starts its explanation
+Unit: a page. 2: near its start the page takes up the page before (or what learners know) and shows in a situation why
+its topic matters; its exercises settle that situation or ones like it. 1: one of the two is missing, the reason is
+only an announcement ("Nach dieser Seite kannst du …"), or the exercises check something else. 0: neither. Quote the
+sentence. Not here: how the page starts its explanation
 (`explainer-learner-start`).
 
 ## Learners start where they stand

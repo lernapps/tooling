@@ -180,6 +180,11 @@ severity: warning
 - An `open-task` has 2 to 5 points, each one sentence a learner can check with yes or no; together they are what a
   good answer needs.
 - A point of the content names the section that teaches it (`source`). A point of form has `kind: form`.
+- The task sets a situation, names whom the learner writes to or for, and prints the material to work on. It asks for
+  more than the exercises before it.
+- A content point names what must be in the answer for this material ("Du nennst den Regen als Grund für die
+  Verspätung."), not a quality of it ("Du begründest gut."). Where several readings are defensible, the point asks for
+  the evidence in the text, not for one reading.
 - The model answer has every point, in the words of the class.
 
 ## `explainer-scope-matches`: The scope says what the pages teach
@@ -219,7 +224,9 @@ severity: hint
 ```
 
 - Not more than 10 phrases of five words said by two text blocks of a page, or by two exercises of one type.
-  Repeating in another part (text, then task, then table) is a way to teach: do it on purpose, to deepen it differently.
+- The count finds only the same words. The same content in other words is repetition too: a text, a table, a "Merke"
+  box and a box of typical mistakes that all say the same. Keep the explanation, delete the rest.
+- Exercises are where learners meet a thing again, each time with a new case.
 
 ## `explainer-interaction`: Learners do more than tick
 
