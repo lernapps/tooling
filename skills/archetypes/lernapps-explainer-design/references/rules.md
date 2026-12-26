@@ -33,13 +33,13 @@ severity: hint
 - `explainer-text-load`: at most 350 words to read and 350 in tasks and feedback, at most 4 text blocks in a row, a
   figure, table or exercise within the first 4 blocks; a reading text counts apart (600 words).
 - `explainer-interaction`: at least four exercises, not three quarters or more guessable choices, not all of one kind.
-- `explainer-repetition`: each thing once; repeat on purpose in another form (text, task, table) to deepen it.
+- `explainer-repetition`: each thing is explained once; exercises repeat it with new cases.
 - `explainer-page-variety`: from four pages on, no one set of exercise kinds on half of the pages or more.
 - `explainer-visual`: half of the pages or more have a figure, formula, code, quote, timeline, video or component.
 
 ## How a page teaches
 
-### `explainer-page-goal`: A page says what learners will be able to do
+### `explainer-page-goal`: A page says why its topic matters
 
 ```rule
 id: explainer-page-goal
@@ -47,9 +47,28 @@ scope: archetype:explainer
 severity: hint
 ```
 
-- Near its start each page says, in the learner's words, what they will be able to do after it, and how it builds on
-  the page before (or on what they know, for a chapter's first page).
-- The page ends where it said: its exercises check that goal, and it says what comes next.
+- Near its start each page takes up the page before (or what learners know, for a chapter's first page) and shows, in
+  a situation from their life, what goes wrong or stays open without the topic.
+- After the situation, one sentence may name the goal ("Danach kannst du …"): learners like to know it. Alone it is an
+  announcement and gives no reason. Asked "What was this page for?", a learner answers with the situation.
+- The page ends where it began: its exercises settle the situation or ones like it, and it says what comes next.
+
+### `explainer-guiding-question`: One question holds the app together
+
+```rule
+id: explainer-guiding-question
+scope: archetype:explainer
+severity: hint
+```
+
+A list of topics is no thread: learners do not see why one chapter follows the other.
+
+- The app has one guiding question that every chapter answers in part, in words learners would use. Fractions: "Wie
+  teile ich etwas gerecht, das nicht aufgeht?" It fits every chapter, else it is the wrong question.
+- The intro asks it. Each chapter's first page of practice says in a sentence or two what the chapter before found out
+  and what is still open; its last page says what the chapter adds to the answer. The app's last page answers it whole.
+- An exercise or a component that serves neither the page's question nor the guiding one goes, also when a chapter
+  "should" have one like the others.
 
 ### `explainer-learner-start`: Start where learners stand
 
@@ -89,6 +108,8 @@ Recognising what the page showed is not yet knowing it. Learners need to use it 
 
 - A page's exercises go from easy to harder: first recognise or repeat what the page showed, then apply it with other
   values, then in a new situation (another context, a word problem, the reverse question).
+- The last exercise with a checked answer is the hardest. Harder means more thinking (a borderline case, a reason, two
+  rules at once), not more items.
 - A `generated` exercise counts by the range of its tasks; one kind of task alone is one level.
 - Even the easiest needs the page (`exercise-needs-the-page`).
 

@@ -46,15 +46,26 @@ cannot do is in the skill `lernapps-explainer`.
 How to write strand, competencies, recap pages and `ahead` in YAML:
 [structure.md](../lernapps-explainer/references/structure.md) of skill `lernapps-explainer`, in Code.
 
+## The thread
+
+Before the pages, write under "Content method" the app's guiding question (`explainer-guiding-question`) and one line per
+chapter: what it takes up from the chapter before, its own question, what it adds to the answer. A chapter whose line
+says only "next topic" needs another question or another place.
+
 ## Engagement
 
 Per page, one line under "Content method" in the plan:
 
-1. Opening: a first task learners act on in the first blocks, before the explanation; the page gives its answer.
+1. Opening: a situation that shows why the topic matters, then a find: material in which learners notice something
+   themselves. The explanation explains exactly that find. Never a quiz question about what the page has yet to teach:
+   learners can only guess it.
 2. Change: which activities alternate (look, do, read); never a long text run.
 3. Reward: what learners made or can do now, not only "Richtig"; a chapter ends with a look back.
 4. Story: how the concern shows on this page (a scene, messages, a case) and what comes next; none, none.
-5. Repeat on purpose only: a fact met again in another form deepens it, the same words twice do not.
+5. One explanation: a running text that says what, why and how. Do not say it again in a table, a "Merke" box and a
+   box of typical mistakes. Exercises repeat it, with new cases.
+6. Close: the last exercise with a checked answer is the hardest (a borderline case, a reason to give); an open task,
+   if there is one, asks for more than the exercises before it.
 
 ## Decide
 

@@ -7,7 +7,7 @@
 
 ## Questions
 
-- `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`: exact fields in
+- `single-choice`, `multiple-choice`, `true-false`, `number`, `ordering`, `matching`, `categorization`: exact fields in
   `references/question-types.md` of skill `lernapps-content-questions`. After a wrong answer the page shows every
   option's `info`.
 
@@ -57,18 +57,26 @@
 - For answers in the learner's own words (describe, explain, argue); not for what a quiz type checks. Learner answers
   first (`answer` defaults to `[text, photo]`), then ticks self-check `points` and sees `solution`.
 - `points` (2–5): content points link `source` (`/<chapter>/<page>/#<section>`, checked by build); form points use
-  `kind: form` without `source`. Only what the material teaches.
+  `kind: form` without `source`. Only what the material teaches. What makes a task and its points concrete: rule
+  `explainer-open-points`.
 
 ```yaml
 - type: open-task
-  id: tauschen-erklaeren
-  task: Erkläre in zwei bis vier Sätzen, warum 20 % von 50 € genauso viel sind wie 50 % von 20 €.
+  id: rabatte-vergleichen
+  task: |
+    Mia will eine Jacke für 80 € kaufen. Laden A gibt 25 % Rabatt. Laden B gibt erst 20 % Rabatt und an der Kasse noch
+    einmal 5 % auf den neuen Preis. Mia schreibt dir: „Ist doch egal, beides 25 %.“ Antworte ihr.
   points:
-    - { text: Der Prozentwert ist Grundwert mal Prozentsatz, geteilt durch 100., source: /prozent/prozentwert/#regel }
-    - { text: Ganze Sätze mit einer Begründung (weil …, darum …)., kind: form }
+    - text: "Du nennst den Preis in Laden A: 60 €."
+      source: /prozent/prozentwert/#regel
+    - text: "Du nennst den Preis in Laden B: 60,80 €."
+      source: /prozent/prozentwert/#regel
+    - text: Du sagst, dass die 5 % in Laden B von 64 € gerechnet werden, nicht von 80 €.
+      source: /prozent/grundwert/#regel
   solution: |
-    Den Prozentwert rechnet man mit $W = \frac{G \cdot p}{100}$. Weil man beim Malnehmen tauschen darf, kommt bei
-    20 % von 50 € und 50 % von 20 € beide Male 10 € heraus.
+    Hallo Mia, das ist nicht egal. In Laden A sparst du 25 % von 80 €, also 20 €. Du zahlst 60 €. In Laden B sparst du
+    erst 20 % von 80 €, also 16 €. Dann kostet die Jacke 64 €. Die 5 % werden von diesen 64 € gerechnet, das sind nur
+    3,20 €. Du zahlst dort 60,80 €. Nimm Laden A.
 ```
 
 ## Examples

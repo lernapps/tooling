@@ -6,4 +6,6 @@
 - History: Quelle (`quote`), Einordnung, Zeitleiste (`timeline` from data), Übung (ordering or `generated`).
 - Biology, geography: Überblick, Aufbau (`labelled-figure`), Funktion (`table`), Übung (matching).
 - Computer science: Idee, Beispiel, Code (`code`), Übung (output of the code).
+- German: Situation, Fund (a text in which learners notice something), Erklärung (of this find, one text), Übung (from
+  spotting to a borderline case), Schreiben (`open-task`).
 - Quiz: one round per chapter, questions in the patterns above a question type can express.

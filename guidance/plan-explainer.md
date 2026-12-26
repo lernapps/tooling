@@ -15,8 +15,9 @@
 
 ## plan
 
-- [ ] Add to "Content method" one line per page, as "Engagement" of skill `lernapps-explainer-design` says: the
-      opening task, the change of activity, the reward, the story.
+- [ ] Add to "Content method" the app's guiding question and one line per chapter, as "The thread" of skill
+      `lernapps-explainer-design` says; then one line per page, as "Engagement" says: the opening, the change of
+      activity, the reward, the story.
 
 ## content-method
 
