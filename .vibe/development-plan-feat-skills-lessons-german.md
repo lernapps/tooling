@@ -13,9 +13,9 @@ Die Lehren aus 31 Deutsch-Explainern (lernapps/apps#488) in die Skills übernehm
 - `check/explainer-structure.ts` zählt `categorization` als Übung, nicht als ratbare Auswahl.
 
 ## Notes
-- Braucht die Fassung von `@lernapps/app-templates` mit `categorization` in `package.json`. Bis dahin schlägt der Abgleich der Schema-Typen fehl.
+- Nutzt `@lernapps/app-templates` 0.46.0 mit `categorization`.
 
 ## Implement
 ### Tasks
 - [x] Skills, Rubrik, Prüfung, Schema-Typen, Tests
-- [ ] `@lernapps/app-templates` auf die Fassung mit `categorization` heben
+- [x] `@lernapps/app-templates` auf die Fassung mit `categorization` heben
