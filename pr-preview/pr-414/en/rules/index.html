@@ -120,6 +120,7 @@
 <tr><td><a href="#explainer-figure-hides-answer"><code>explainer-figure-hides-answer</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-formulas-static"><code>explainer-formulas-static</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-generated-sound"><code>explainer-generated-sound</code></a></td><td>archetype:explainer</td><td>error</td></tr>
+<tr><td><a href="#explainer-guiding-question"><code>explainer-guiding-question</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-honest-headings"><code>explainer-honest-headings</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-language-practice"><code>explainer-language-practice</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-languages"><code>explainer-languages</code></a></td><td>archetype:explainer</td><td>error</td></tr>
@@ -887,6 +888,20 @@
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
 </section>
 
+<section id="explainer-guiding-question">
+<h2>One question holds the app together</h2>
+<p><code>explainer-guiding-question</code> · archetype:explainer · hint</p>
+<div>
+<p>A list of topics is no thread: learners do not see why one chapter follows the other.</p>
+<ul>
+<li>The app has one guiding question that every chapter answers in part, in words learners would use. Fractions: &quot;Wie teile ich etwas gerecht, das nicht aufgeht?&quot; It fits every chapter, else it is the wrong question.</li>
+<li>The intro asks it. Each chapter's first page of practice says in a sentence or two what the chapter before found out and what is still open; its last page says what the chapter adds to the answer. The app's last page answers it whole.</li>
+<li>An exercise or a component that serves neither the page's question nor the guiding one goes, also when a chapter &quot;should&quot; have one like the others.</li>
+</ul>
+</div>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>.</p>
+</section>
+
 <section id="explainer-honest-headings">
 <h2>Headings say what the section does</h2>
 <p><code>explainer-honest-headings</code> · archetype:explainer · hint</p>
@@ -1005,7 +1020,7 @@
 <div>
 <ul>
 <li>Near its start each page takes up the page before (or what learners know, for a chapter's first page) and shows, in a situation from their life, what goes wrong or stays open without the topic.</li>
-<li>No announcement: &quot;Nach dieser Seite kannst du …&quot; and &quot;Ich kann …&quot; name a competency and give no reason. A learner asked &quot;What was this page for?&quot; answers with the situation, not with the title.</li>
+<li>After the situation, one sentence may name the goal (&quot;Danach kannst du …&quot;): learners like to know it. Alone it is an announcement and gives no reason. Asked &quot;What was this page for?&quot;, a learner answers with the situation.</li>
 <li>The page ends where it began: its exercises settle the situation or ones like it, and it says what comes next.</li>
 </ul>
 </div>
@@ -1304,6 +1319,7 @@
 <li>All categories answer the same question, the <code>criterion</code>. &quot;Hunger&quot;, &quot;Paris&quot; and &quot;1789&quot; are a cause, a place and a time: an item fits several, and learners guess labels.</li>
 <li>Try every item in every category, by what the page taught. Fits two: change the item, or make the overlap the topic (<code>alsoAccepted</code>, and the text says that an item may fit two).</li>
 <li>In mathematics the definition decides, and it may allow two at once (a right-angled isosceles triangle). In languages, history or biology you decide: check each item against a source.</li>
+<li>It holds for a component of your own too: its levels, its kinds of link, its features to tick. Try each against each item; every answer a learner can defend with the page's own test or definition is accepted, the message never denies it, and the page explains each category and level before it asks for one.</li>
 <li>A category is a word or short phrase that fits several items and describes none in particular.</li>
 <li>With two categories a wrong answer tells the right one: rather three that fit, or <code>true-false</code>. Never invent a category to fill up.</li>
 </ul>
