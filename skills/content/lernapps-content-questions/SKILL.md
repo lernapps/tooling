@@ -72,6 +72,9 @@ severity: warning
   (`alsoAccepted`, and the text says that an item may fit two).
 - In mathematics the definition decides, and it may allow two at once (a right-angled isosceles triangle). In
   languages, history or biology you decide: check each item against a source.
+- It holds for a component of your own too: its levels, its kinds of link, its features to tick. Try each against each
+  item; every answer a learner can defend with the page's own test or definition is accepted, the message never denies
+  it, and the page explains each category and level before it asks for one.
 - A category is a word or short phrase that fits several items and describes none in particular.
 - With two categories a wrong answer tells the right one: rather three that fit, or `true-false`. Never invent a
   category to fill up.

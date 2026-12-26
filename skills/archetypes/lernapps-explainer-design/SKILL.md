@@ -46,6 +46,12 @@ cannot do is in the skill `lernapps-explainer`.
 How to write strand, competencies, recap pages and `ahead` in YAML:
 [structure.md](../lernapps-explainer/references/structure.md) of skill `lernapps-explainer`, in Code.
 
+## The thread
+
+Before the pages, write under "Content method" the app's guiding question (`explainer-guiding-question`) and one line per
+chapter: what it takes up from the chapter before, its own question, what it adds to the answer. A chapter whose line
+says only "next topic" needs another question or another place.
+
 ## Engagement
 
 Per page, one line under "Content method" in the plan:

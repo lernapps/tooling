@@ -49,9 +49,26 @@ severity: hint
 
 - Near its start each page takes up the page before (or what learners know, for a chapter's first page) and shows, in
   a situation from their life, what goes wrong or stays open without the topic.
-- No announcement: "Nach dieser Seite kannst du …" and "Ich kann …" name a competency and give no reason. A learner
-  asked "What was this page for?" answers with the situation, not with the title.
+- After the situation, one sentence may name the goal ("Danach kannst du …"): learners like to know it. Alone it is an
+  announcement and gives no reason. Asked "What was this page for?", a learner answers with the situation.
 - The page ends where it began: its exercises settle the situation or ones like it, and it says what comes next.
+
+### `explainer-guiding-question`: One question holds the app together
+
+```rule
+id: explainer-guiding-question
+scope: archetype:explainer
+severity: hint
+```
+
+A list of topics is no thread: learners do not see why one chapter follows the other.
+
+- The app has one guiding question that every chapter answers in part, in words learners would use. Fractions: "Wie
+  teile ich etwas gerecht, das nicht aufgeht?" It fits every chapter, else it is the wrong question.
+- The intro asks it. Each chapter's first page of practice says in a sentence or two what the chapter before found out
+  and what is still open; its last page says what the chapter adds to the answer. The app's last page answers it whole.
+- An exercise or a component that serves neither the page's question nor the guiding one goes, also when a chapter
+  "should" have one like the others.
 
 ### `explainer-learner-start`: Start where learners stand
 

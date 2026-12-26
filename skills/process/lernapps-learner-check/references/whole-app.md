@@ -13,7 +13,7 @@ Open the start page, then each page in the order of the contents (Playwright, 36
 page do its exercises: a right answer and a typical wrong one, then "Prüfen". Follow every link to another page.
 
 For each page, say in one sentence of your own what it was for. For each open task, write an answer and check it with
-the list of points alone.
+the list of points alone. At the end say which one question the whole app answers and what each chapter added.
 
 Report, short, per page where it applies, quoting the page and the sentence: Does it start from what the page before
 taught, and name that page rightly? Does it end with the step the next page takes up? Is every word, term and number

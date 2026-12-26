@@ -163,7 +163,7 @@ id: explainer-page-goal
 
 Unit: a page. 2: near its start the page takes up the page before (or what learners know) and shows in a situation why
 its topic matters; its exercises settle that situation or ones like it. 1: one of the two is missing, the reason is
-only an announcement ("Nach dieser Seite kannst du …"), or the exercises check something else. 0: neither. Quote the
+only an announcement ("Danach kannst du …" without a situation before it), or the exercises check something else. 0: neither. Quote the
 sentence. Not here: how the page starts its explanation
 (`explainer-learner-start`).
 
