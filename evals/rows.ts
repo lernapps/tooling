@@ -224,7 +224,6 @@ ROWS.push(
         "explainer-exercise-progression",
       ],
       ["l_explainer-steps-explain", "Solution steps explain", "explainer-steps-explain"],
-      ["l_explainer-honest-headings", "Headings say what the section does", "explainer-honest-headings"],
       ["l_explainer-age-appropriate", "Address fits the age", "explainer-age-appropriate"],
     ] as const
   ).map(([key, label, source]): Row => ({

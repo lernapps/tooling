@@ -410,15 +410,23 @@ function blocks(markdown: string): string {
     .map((block) => block.trim())
     .filter((block) => block !== "")
     .map((block) => {
-      // a wrapped list item: its indented continuation lines join the item
+      // a list item (- or 1.) at the margin starts an item; indented lines, sub-items too, belong to the last item
+      const ITEM = /^(?:[-*]|\d+\.)\s+/;
       const lines = block.split("\n").reduce<string[]>((all, line) => {
         const last = all.length - 1;
-        if (last >= 0 && /^\s+\S/.test(line) && /^[-*]\s/.test(all[last] ?? "")) all[last] += ` ${line.trim()}`;
-        else all.push(line.trim());
+        if (last >= 0 && /^\s+\S/.test(line) && ITEM.test(all[last] ?? "")) {
+          all[last] += /^\s+(?:[-*]|\d+\.)\s/.test(line) ? `\n${line.trim().replace(ITEM, "")}` : ` ${line.trim()}`;
+        } else all.push(line.trim());
         return all;
       }, []);
-      if (lines.every((line) => /^[-*]\s/.test(line))) {
-        return `<ul>\n${lines.map((line) => `<li>${inline(line.replace(/^[-*]\s+/, ""))}</li>`).join("\n")}\n</ul>`;
+      if (lines.every((line) => ITEM.test(line))) {
+        const tag = /^\d/.test(lines[0] ?? "") ? "ol" : "ul";
+        const item = (line: string) => {
+          const [first = "", ...inner] = line.replace(ITEM, "").split("\n");
+          const sub = inner.map((text) => `<li>${inline(text)}</li>`).join("");
+          return `<li>${inline(first)}${sub === "" ? "" : `<ul>${sub}</ul>`}</li>`;
+        };
+        return `<${tag}>\n${lines.map(item).join("\n")}\n</${tag}>`;
       }
       return `<p>${inline(lines.join(" "))}</p>`;
     })

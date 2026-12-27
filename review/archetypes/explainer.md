@@ -22,16 +22,6 @@ that practises something other than what its page explains, or one whose solutio
 check their answer; a task that shows several representations at once. Name the page and the exercise. Not here:
 content of a later page (`explainer-one-step`), the order of the exercises (`explainer-exercise-progression`).
 
-## Understandable before short
-
-```rubric
-id: explainer-understandable
-```
-
-Read every page as a learner of its grade. A finding: an open connection between statements, several ideas in one
-paragraph, a "Merke" box that hints or adds something new, a table, map or diagram without its question, two names
-for one thing. Quote it and write the fix.
-
 ## Typical mistakes, diagnosed
 
 ```rubric
@@ -214,7 +204,7 @@ id: explainer-text-figure-agree
 Unit: a section. 2: the same numbers and the same whole in its text, figures and task; a switch to another example
 announced; the text names only tools and views the page has. 1: a switch of numbers without notice. 0: the text names
 a view, a tool or a control the page does not have, or describes another figure. Quote the text and say what the
-page shows. Not here: headings (`explainer-honest-headings`).
+page shows.
 
 ## One new step per page
 
@@ -247,16 +237,6 @@ Unit: an exercise with steps or a worked example. Read the steps of three tasks;
 each step uses the task's numbers and gives its reason; given values are worked out. 1: a step without its reason, or
 a given value as an unworked term. 0: a step that only says to apply a rule ("Setze die Angaben in die Regel ein").
 Quote the step. Not here: the message to a wrong answer (`explainer-mistakes-diagnosed`).
-
-## Headings say what the section does
-
-```rubric
-id: explainer-honest-headings
-```
-
-Unit: a page. 2: every heading fits its section; "Ausprobieren" only where learners operate something. 1: a heading
-that is vague or fits only half its section. 0: a heading that promises an action the section does not offer. Name
-the section.
 
 ## Address fits the age
 

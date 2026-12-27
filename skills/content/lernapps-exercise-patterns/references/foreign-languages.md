@@ -40,7 +40,7 @@ severity: hint
 
 ## Strand app or unit app
 
-- The maps of the foreign languages and German say `explainerFocus: competency`: their strands (words, grammar,
+- The maps of the foreign languages say `explainerFocus: competency`: their strands (words, grammar,
   communication, …) only illustrate. Other subjects say `strand`: one app, one strand.
 - A strand app (`strand: <subject>/<strand>`): e.g. the forms of one tense.
 - A unit app (`subject: <subject>`): a unit of the class, e.g. "Einkaufen", with its words, grammar and phrases from

@@ -47,7 +47,7 @@ type Categorization = QuestionBase & {
 - `ordering`: `items` in the right order; the page mixes them.
 - `matching`: `pairs` as they belong (page mixes the right side); `distractors` (1–4 wrong right entries); or
   `pairsFrom: material` from a `labelled-figure` in `material` (`legend: false`, marker left, text right).
-- `categorization`: sort `items` into `categories` by one `criterion`, which learners read ("Merkmal: Wortart"). An
+- `categorization`: sort `items` into `categories` by one `criterion`, which learners read ("Merkmal: Kontinent"). An
   item names its category by its German name; `hint` shows when the item is wrong and names no category, `reason` once
   it is right. `alsoAccepted`: a second defensible category with its reason. How to choose categories: rule
   `quiz-clean-categories`.
