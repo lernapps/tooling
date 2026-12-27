@@ -49,9 +49,8 @@ license: MIT
   [biology and geography](references/biology-geography.md), [history](references/history.md),
   [computer science](references/computer-science.md), [foreign languages](references/foreign-languages.md). Another
   subject: the one closest to it.
-- Explainer: read [references/page-structures.md](references/page-structures.md) when you plan the sections of a
-  page; any archetype with figures: [references/figures.md](references/figures.md), for a story with drawn children
-  the template [references/story-characters.svg](references/story-characters.svg).
+- With figures: read [references/figures.md](references/figures.md); for a story with drawn children use the template
+  [references/story-characters.svg](references/story-characters.svg).
 - Write each pattern into "Content method": name, kind of competency, form in the archetype (what is fixed, what
   varies), one example, data file. In Code it goes into the content guide.
 
@@ -75,7 +74,7 @@ license: MIT
 - Numbers fit the story; units are named; rounding is said.
 - Wrong options and mistakes are real ones, each with a reason.
 - Mistakes and weaknesses are spread over the names in the tasks: no gender and no name of one origin always gets
-  them. Made-up groups carry no motif from the persecution of real ones.
+  them.
 - Every figure works at 360 px and has a text alternative (`usable-at-360px`, `accessible`).
 
 ## `exercise-needs-the-page`: No exercise without the page

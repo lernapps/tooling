@@ -6,6 +6,7 @@
   `true-false`, `number`, `ordering`, `matching`, `categorization`); `generated` (task per seed, `given` or data-file records,
   `mistakes`, optional drawn figure); component (`vue-component` + `nojs`) last, each with a static form first.
 - New pattern in an app → its content guide, with example and data file.
+- Sections of an explainer page, to start from: Warum, Regel (`formula`, `figure`), Beispiel (`example` box), Übung.
 - Values a figure shows (pointer and scale, lengths, voltages) stand only there, not in the task's text; screen
   readers get them as visually hidden text (`accessible`). Meters have a pointer and a scale, no digital display.
 

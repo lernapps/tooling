@@ -19,7 +19,7 @@ Read [references/map-rules.md](references/map-rules.md) when a finding names one
 
 1. Read `explainerFocus` in `https://lernapps.net/apps/map/<subject>.json`:
    - `strand`: the app takes one strand of the map.
-   - `competency`: it may instead be a unit app across strands, such as the words and the grammar of one situation.
+   - `competency`: it may instead be a unit app across strands, around one situation.
    - The content fits no strand: `strand: none`, and the app is not on the map.
 2. Give each page one competency, one or two lessons of work (`one-competency-per-page`). Split a large one over several
    pages.
@@ -27,7 +27,7 @@ Read [references/map-rules.md](references/map-rules.md) when a finding names one
    other form a chapter.
 4. For a prerequisite the app does not practise, plan a link to the map or a recap page before the page that needs it. A
    chapter that needs several gets one recap page at its start ("Das brauchst du hier").
-5. Note where a page comes before its prerequisite on purpose (`ahead`): greetings before their grammar.
+5. Note where a page comes before its prerequisite on purpose (`ahead`).
 6. Choose the sections of each page by what it teaches, with the same ids across pages (`einstieg`, `beispiel`, `uebung`).
    Content that needs more than two levels of sections is two apps.
 7. Put records that several blocks use into a data file, each fact once.

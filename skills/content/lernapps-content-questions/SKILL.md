@@ -54,8 +54,8 @@ severity: warning
 
 - Wrong options are real things of the same kind (a river for a river), with true background.
 - The right answer does not stand out: across a page or round it is not mostly the longest, not mostly in one place,
-  and the number of right options in `multiple-choice` varies. A `generated` task does not give it away by a capital
-  letter, a signal word or its length. Count it in a test when you generate or write many.
+  and the number of right options in `multiple-choice` varies. A `generated` task does not give it away by its
+  form, a signal word or its length. Count it in a test when you generate or write many.
 - Options alike in length and form. No "Alle genannten", "Keine davon" or jokes. Three or four options; a `generated` choice four or more.
 
 ## `quiz-clean-categories`: Categories of one kind, each item in one
@@ -70,9 +70,8 @@ severity: warning
   time: an item fits several, and learners guess labels.
 - Try every item in every category, by what the page taught. Fits two: change the item, or make the overlap the topic
   (`alsoAccepted`, and the text says that an item may fit two).
-- In mathematics the definition decides, and it may allow two at once (a right-angled isosceles triangle). In
-  languages, history or biology you decide: check each item against a source.
-- It holds for a component of your own too: its levels, its kinds of link, its features to tick. Try each against each
+- Where a definition decides, it may allow two categories at once. Where you decide, check each item against a source.
+- It holds for a component of your own too: its levels, its features to tick. Try each against each
   item; every answer a learner can defend with the page's own test or definition is accepted, the message never denies
   it, and the page explains each category and level before it asks for one.
 - A category is a word or short phrase that fits several items and describes none in particular.
@@ -112,9 +111,8 @@ severity: warning
 - `title` names the page ("Uluru (Wikipedia)").
 - Never the learning map of lernapps.net (`https://lernapps.net/apps/map/…`): it is an index of competencies, no
   source on this question, and the build rejects it.
-- A general article on the subject adds nothing ("Französische Sprache" for any question about French): leave the
-  links out. No page of its own for a term (like "Wortgleichung"): leave them out too, rather than a page that fits
-  badly.
+- A general article on the subject adds nothing: leave the links out. No page of its own for a term: leave them out
+  too, rather than a page that fits badly.
 - HTTP 429 → tell the creator which; mark the facts "not checked" in the plan; go on.
 
 ## `quiz-own-words`: Write in your own words
