@@ -113,7 +113,6 @@
 <tr><td><a href="#strand-from-map"><code>strand-from-map</code></a></td><td>tooling</td><td>hint</td></tr>
 <tr><td><a href="#suppression-reason"><code>suppression-reason</code></a></td><td>tooling</td><td>error, warning at listing</td></tr>
 <tr><td><a href="#explainer-age-appropriate"><code>explainer-age-appropriate</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
-<tr><td><a href="#explainer-agent-per-chapter"><code>explainer-agent-per-chapter</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-content-valid"><code>explainer-content-valid</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-control-purpose"><code>explainer-control-purpose</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-exercise-progression"><code>explainer-exercise-progression</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
@@ -121,12 +120,9 @@
 <tr><td><a href="#explainer-formulas-static"><code>explainer-formulas-static</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-generated-sound"><code>explainer-generated-sound</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-guiding-question"><code>explainer-guiding-question</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
-<tr><td><a href="#explainer-honest-headings"><code>explainer-honest-headings</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-language-practice"><code>explainer-language-practice</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
-<tr><td><a href="#explainer-languages"><code>explainer-languages</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-learner-start"><code>explainer-learner-start</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-mistakes-diagnosed"><code>explainer-mistakes-diagnosed</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
-<tr><td><a href="#explainer-navigation"><code>explainer-navigation</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-one-step"><code>explainer-one-step</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-only-content"><code>explainer-only-content</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-open-points"><code>explainer-open-points</code></a></td><td>archetype:explainer</td><td>warning</td></tr>
@@ -139,11 +135,8 @@
 <tr><td><a href="#explainer-stable-ids"><code>explainer-stable-ids</code></a></td><td>archetype:explainer</td><td>warning</td></tr>
 <tr><td><a href="#explainer-steps-explain"><code>explainer-steps-explain</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#explainer-story-carries"><code>explainer-story-carries</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
-<tr><td><a href="#explainer-structure-by-sections"><code>explainer-structure-by-sections</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-structure-complete"><code>explainer-structure-complete</code></a></td><td>archetype:explainer</td><td>error</td></tr>
-<tr><td><a href="#explainer-structure-depth"><code>explainer-structure-depth</code></a></td><td>archetype:explainer</td><td>error</td></tr>
 <tr><td><a href="#explainer-text-figure-agree"><code>explainer-text-figure-agree</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
-<tr><td><a href="#explainer-understandable"><code>explainer-understandable</code></a></td><td>archetype:explainer</td><td>hint</td></tr>
 <tr><td><a href="#interactive-app-valid"><code>interactive-app-valid</code></a></td><td>archetype:interactive</td><td>error</td></tr>
 <tr><td><a href="#interactive-architecture-current"><code>interactive-architecture-current</code></a></td><td>archetype:interactive</td><td>error</td></tr>
 <tr><td><a href="#interactive-core-contract"><code>interactive-core-contract</code></a></td><td>archetype:interactive</td><td>error</td></tr>
@@ -502,12 +495,12 @@
 <h2>The strand or subject and the page competencies are on the map</h2>
 <p><code>competencies-on-map</code> · tooling · warning</p>
 <div>
-<ul>
-<li><code>strand</code> in <code>src/app.yaml</code> is a strand of the subject's map, and each page's <code>competencies</code> are ids of that strand.</li>
-<li><code>subject</code> (a unit app) only where the subject's map says <code>explainerFocus: competency</code>. Its pages may take ids of every strand of the subject, but the ids of one page belong to one strand.</li>
-<li>Each competency of a recap page (<code>recap</code>) is on the map, of any strand, and the app does not practise it on a page of its own.</li>
-<li>At the listing each of these is an error of the catalog (<code>entry-learning-map</code>).</li>
-</ul>
+<ol>
+<li>Take <code>strand</code> from the subject's map, and the <code>competencies</code> of each page from that strand.</li>
+<li>Use <code>subject</code> instead only where the map says <code>explainerFocus: competency</code>. One page still stays in one strand.</li>
+<li>Recap only competencies of a map, of any strand, that no page of the app practises.</li>
+<li>Fix a finding before the listing: it is an error there.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/competencies-on-map.ts"><code>check/rules/competencies-on-map.ts</code></a>.</p>
 </section>
@@ -516,10 +509,10 @@
 <h2>Each page teaches its competencies</h2>
 <p><code>content-matches-competencies</code> · tooling · hint</p>
 <div>
-<ul>
-<li>A page teaches what the &quot;Ich kann …&quot; sentence (<code>iCan</code>) of its competencies says in the map: not clearly more, and not something else. The review reads each page with that sentence.</li>
-<li>More to teach belongs on a page of the competency that says it. If the map has none, propose it to <code>lernapps/apps</code> (<code>map/&lt;subject&gt;.yaml</code>); never invent a competency in the app.</li>
-</ul>
+<ol>
+<li>Teach what the &quot;Ich kann …&quot; sentence (<code>iCan</code>) of the competency says, nothing else and not clearly more.</li>
+<li>Propose a competency the map lacks to <code>lernapps/apps</code> (<code>map/&lt;subject&gt;.yaml</code>); never invent one in the app.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -555,58 +548,62 @@
 <h2>Learners do more than tick</h2>
 <p><code>explainer-interaction</code> · tooling · hint</p>
 <div>
-<ul>
-<li>At least four exercises on a page (a component counts), not three quarters or more guessable choices (single choice, multiple choice, true or false) without a component, and not all of one kind.</li>
-</ul>
+<ol>
+<li>At least four exercises on a page; a component counts.</li>
+<li>Not all of one kind.</li>
+<li>Without a component, fewer than three quarters <code>single-choice</code>, <code>multiple-choice</code> or <code>true-false</code>.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-interaction.ts"><code>check/rules/explainer-interaction.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-interaction.ts"><code>check/rules/explainer-interaction.ts</code></a>.</p>
 </section>
 
 <section id="explainer-page-variety">
 <h2>Pages do not all practise alike</h2>
 <p><code>explainer-page-variety</code> · tooling · hint</p>
 <div>
-<ul>
-<li>From four pages on, no one set of exercise kinds on half of the pages or more.</li>
-</ul>
+<ol>
+<li>From four pages on, use the same set of exercise kinds on fewer than half of the pages.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-page-variety.ts"><code>check/rules/explainer-page-variety.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-page-variety.ts"><code>check/rules/explainer-page-variety.ts</code></a>.</p>
 </section>
 
 <section id="explainer-repetition">
-<h2>Each thing once</h2>
+<h2>Each thing explained once</h2>
 <p><code>explainer-repetition</code> · tooling · hint</p>
 <div>
-<ul>
-<li>Not more than 10 phrases of five words said by two text blocks of a page, or by two exercises of one type.</li>
-<li>The count finds only the same words. The same content in other words is repetition too: a text, a table, a &quot;Merke&quot; box and a box of typical mistakes that all say the same. Keep the explanation, delete the rest.</li>
-<li>Exercises are where learners meet a thing again, each time with a new case.</li>
-</ul>
+<ol>
+<li>Explain a thing in one running text, not again in a table, a box &quot;Merke&quot; or a box of typical mistakes.</li>
+<li>Repeat it only in exercises, each time with a new case.</li>
+<li>The check finds the same words only: more than 10 phrases of five words in two text blocks, or in two exercises of one type.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-repetition.ts"><code>check/rules/explainer-repetition.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-repetition.ts"><code>check/rules/explainer-repetition.ts</code></a>.</p>
 </section>
 
 <section id="explainer-text-load">
 <h2>A page is not mostly text</h2>
 <p><code>explainer-text-load</code> · tooling · hint</p>
 <div>
-<ul>
-<li>At most 350 words to read and 350 in tasks and feedback on a page, at most 4 text blocks in a row, and a figure, table or exercise within the first 4 blocks.</li>
-<li>A reading text (Lesestück) the page is about is no explainer text. Put the comment line <code># reading-text</code> directly above its block, or above a section for every block in it; it then counts apart, with its own limit of 600 words. The comment is no field: the runtime ignores it.</li>
-</ul>
+<ol>
+<li>At most 350 words to read, and 350 in tasks and feedback.</li>
+<li>At most 4 text blocks in a row.</li>
+<li>A figure, table or exercise within the first 4 blocks.</li>
+<li>Put the comment line <code># reading-text</code> directly above the block (or section) of a text the page is about. It counts apart, with at most 600 words.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-text-load.ts"><code>check/rules/explainer-text-load.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-text-load.ts"><code>check/rules/explainer-text-load.ts</code></a>.</p>
 </section>
 
 <section id="explainer-visual">
 <h2>Something to look at</h2>
 <p><code>explainer-visual</code> · tooling · hint</p>
 <div>
-<ul>
-<li>At least half of the pages have something to look at besides tables and text: a figure, formula, code, quote, timeline, video or component.</li>
-</ul>
+<ol>
+<li>Give at least half of the pages a figure, formula, code, quote, timeline, video or component; no table.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-visual.ts"><code>check/rules/explainer-visual.ts</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-visual.ts"><code>check/rules/explainer-visual.ts</code></a>.</p>
 </section>
 
 <section id="explore-before-code">
@@ -674,9 +671,9 @@
 <h2>One page per competency</h2>
 <p><code>one-competency-per-page</code> · tooling · hint</p>
 <div>
-<ul>
-<li>Each page teaches one competency of the map: <code>competencies</code> holds one id. Several pages for one large competency are fine.</li>
-</ul>
+<ol>
+<li>Put one id into <code>competencies</code>. Several pages may share one large competency.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/one-competency-per-page.ts"><code>check/rules/one-competency-per-page.ts</code></a>.</p>
 </section>
@@ -700,13 +697,11 @@
 <h2>Prerequisites come before the page that needs them</h2>
 <p><code>prerequisites-in-order</code> · tooling · warning</p>
 <div>
-<p>A learner who meets a page without what it builds on is stuck, and the map shows which pages those are.</p>
-<ul>
-<li>Each direct prerequisite (<code>requires</code> in the map) of a page's competency is one of these: practised on that page or an earlier one; repeated on a recap page before it; or named in the page's text with a link to its page on the map, <code>https://lernapps.net/apps/map/&lt;subject&gt;/c/&lt;id&gt;/</code>. The prerequisites of a recapped competency do not count.</li>
-<li>A page that comes before its prerequisite on purpose names it in <code>ahead: [&lt;id&gt;]</code>, and another page of the app practises it. A recap page or a link is not enough for <code>ahead</code>.</li>
-<li>A finding names the page, the prerequisite and its kind: - order: the app has it, but later. Move the pages. - gap: the app lacks it, but practises something that builds on it. Practise it in between, or recap or link it. - entry: nothing of its chain is in the app. Add a recap page before the page, or a link. - ahead: named in <code>ahead</code>, but no page practises it, or no competency of the page requires it. Practise it, or remove it from <code>ahead</code>.</li>
-<li>In a subject with <code>explainerFocus: competency</code> a finding is a warning, else a hint. At the listing, order and gap are errors there.</li>
-</ul>
+<ol>
+<li>For each direct prerequisite (<code>requires</code> in the map) of a page's competency, do one of these:<ul><li>practise it on the same page or an earlier one;</li><li>repeat it on a recap page before;</li><li>link its page on the map in the text: <code>https://lernapps.net/apps/map/&lt;subject&gt;/c/&lt;id&gt;/</code>;</li><li>name it in <code>ahead: [&lt;id&gt;]</code> and practise it on a later page.</li></ul></li>
+<li>Fix a finding by its kind:<ul><li>order: the app has it, but later. Move the pages.</li><li>gap: the app lacks it, but practises something it builds on. Practise it in between, recap it or link it.</li><li>entry: the app has nothing of its chain. Recap it or link it.</li><li>ahead: no page practises it, or it is not needed. Practise it, or remove it from <code>ahead</code>.</li></ul></li>
+<li>Fix order and gap before the listing where the map says <code>explainerFocus: competency</code>: they are errors there.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/prerequisites-in-order.ts"><code>check/rules/prerequisites-in-order.ts</code></a>.</p>
 </section>
@@ -715,10 +710,9 @@
 <h2>A recap page names each competency it repeats</h2>
 <p><code>recap-names-competencies</code> · tooling · warning</p>
 <div>
-<p>The runtime puts only a link with the competency's id at the top of a recap page. What the learner should already know, the page's text has to say.</p>
-<ul>
-<li>The text names each competency of <code>recap</code>, with its name (<code>name.de</code>) or its &quot;Ich kann …&quot; sentence (<code>iCan</code>) from <code>https://lernapps.net/apps/map/&lt;subject&gt;.json</code>. Best as a short self-check at the start of the page.</li>
-</ul>
+<ol>
+<li>Name each competency of <code>recap</code> in the text, by its <code>name.de</code> or its <code>iCan</code> sentence from the map; best as a short self-check at the start.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/recap-names-competencies.ts"><code>check/rules/recap-names-competencies.ts</code></a>.</p>
 </section>
@@ -727,13 +721,10 @@
 <h2>A recap page at the start brings no setting of its own</h2>
 <p><code>recap-no-setting</code> · tooling · warning</p>
 <div>
-<p>&quot;Loslegen&quot; in the catalog leads to the first page of the app, a recap page included (runtime 0.36). Every recap page shows a banner with a button to the next lesson page, so a learner who knows the topic skips the recap with one click, and that page shows the app's <code>intro</code> in a box. What the first lesson page needs still belongs in <code>intro</code> or on that page: a learner may skip the recap.</p>
-<ul>
-<li>A recap page before the first learning page repeats prerequisites from the learning map. Setting, characters and material of the app belong in <code>intro</code> in <code>src/app.yaml</code>: the runtime shows it on the start page and in a box above the first learning page. Or write them on the first learning page.</li>
-<li>The check warns about a figure on such a recap page: a picture of the app's own world is no prerequisite from the map. A figure that only repeats a prerequisite may stay.</li>
-<li>The review reads the text for the same fault (<code>topic-has-exercises</code>): a recap page that explains something new.</li>
-<li>A recap page later in the app is reached on the way through it; the check leaves it alone.</li>
-</ul>
+<ol>
+<li>Put setting, characters and material of the app into <code>intro</code> (shown above the first learning page) or onto that page: learners may skip a recap.</li>
+<li>On a recap page before it, use a figure only to repeat a prerequisite. The check warns about every figure there.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/map-rules.md"><code>skills/archetypes/lernapps-explainer-design/references/map-rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/recap-no-setting.ts"><code>check/rules/recap-no-setting.ts</code></a>.</p>
 </section>
@@ -791,46 +782,38 @@
 </section>
 
 <section id="explainer-age-appropriate">
-<h2>Address fits the age</h2>
+<h2>German that fits the age</h2>
 <p><code>explainer-age-appropriate</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Tone, examples and length fit the grade: younger learners get short sentences and things from their day; older learners are not talked down to and get situations of their own world.</li>
-<li>The same &quot;du&quot; or &quot;Sie&quot; throughout, as the content guide says.</li>
-</ul>
+<ol>
+<li>Write all texts for learners in German that fits their age, after Wolf Schneider.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
-</section>
-
-<section id="explainer-agent-per-chapter">
-<h2>One sub-agent per chapter</h2>
-<p><code>explainer-agent-per-chapter</code> · archetype:explainer · hint</p>
-<div>
-<p>After the pattern page, if your harness has sub-agents: give each chapter to its own, also for rework. Hand it the content guide, this skill, its competencies and its files. Shared files stay yours; do not read its chapter files.</p>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/SKILL.md"><code>skills/archetypes/lernapps-explainer/SKILL.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/SKILL.md"><code>skills/archetypes/lernapps-explainer/SKILL.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-content-valid">
 <h2>The content validates</h2>
 <p><code>explainer-content-valid</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>The content is valid against the schema; ids are unique per level; every reference exists (data file, image, component, link to a page or section); every placeholder is declared; formulas use only the listed commands.</li>
-<li>The build names each problem with file, line and block path. Fix it there.</li>
-</ul>
+<ol>
+<li>Use only the fields of the types in the references.</li>
+<li>Point every link, data file, image and component to something that exists.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/SKILL.md"><code>skills/archetypes/lernapps-explainer/SKILL.md</code></a>.</p>
 </section>
 
 <section id="explainer-control-purpose">
 <h2>Every control has a visible purpose</h2>
 <p><code>explainer-control-purpose</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>The page names each control of a component, says what to do with it and what to watch, on every page that has it. A reset or a &quot;next&quot; whose label says what it does needs no words. Each control changes something learners can see; one that changes nothing in a view on purpose says so there.</li>
-<li>The start state shows what stays the same; the next action changes it. After each change, labels, limits and positions agree. What learners compare stays in view.</li>
-</ul>
+<ol>
+<li>On every page with the component, name each control (but not a reset or a &quot;next&quot;), what to do with it and what to watch.</li>
+<li>Let each control change something visible, or say why nothing changes.</li>
+<li>Show in the start state what stays the same.</li>
+<li>Keep labels, limits and positions in agreement after each change, and what learners compare in view.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -839,13 +822,11 @@
 <h2>Exercises go from recognising to applying</h2>
 <p><code>explainer-exercise-progression</code> · archetype:explainer · hint</p>
 <div>
-<p>Recognising what the page showed is not yet knowing it. Learners need to use it where the page did not.</p>
-<ul>
-<li>A page's exercises go from easy to harder: first recognise or repeat what the page showed, then apply it with other values, then in a new situation (another context, a word problem, the reverse question).</li>
-<li>The last exercise with a checked answer is the hardest. Harder means more thinking (a borderline case, a reason, two rules at once), not more items.</li>
-<li>A <code>generated</code> exercise counts by the range of its tasks; one kind of task alone is one level.</li>
-<li>Even the easiest needs the page (<code>exercise-needs-the-page</code>).</li>
-</ul>
+<ol>
+<li>Order the exercises: recognise what the page showed, apply it with other values, use it in a new situation (another context, the reverse question).</li>
+<li>Make the last checked exercise the hardest by its thinking (a borderline case, a reason, two rules at once), not by more items.</li>
+<li>Count a <code>generated</code> exercise by the range of its tasks: one kind of task is one level.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -854,12 +835,11 @@
 <h2>The figure does not give the answer away</h2>
 <p><code>explainer-figure-hides-answer</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>A task's figure shows what is given, never the answer. Its caption and <code>alt</code> name what is given, not the value to find. The one exception is the <code>alt</code> of a <code>labelled-figure</code>: it names every marker with its part. The visible figure of a labelling task has no legend (<code>legend: false</code>); a figure in a block that explains has one.</li>
-<li>An exercise component shows nothing before &quot;Prüfen&quot; that answers the task: no counter or live sentence that states what is checked, no mark on the right spot. What learners need while they work (how many they marked) is fine when the task asks something else.</li>
-<li>Neither the task's text nor its caption repeats an option.</li>
-<li>A labelling task asks what the page taught, not what the picture shows.</li>
-</ul>
+<ol>
+<li>In the figure of a task, its caption and <code>alt</code>, show what is given, never what to find. Only the <code>alt</code> of a <code>labelled-figure</code> names every marker with its part.</li>
+<li>In an exercise component, show nothing before &quot;Prüfen&quot; that states or marks what is checked.</li>
+<li>Do not repeat an option in the text of the task.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -868,50 +848,41 @@
 <h2>Formulas as formulas</h2>
 <p><code>explainer-formulas-static</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>Every formula is a <code>formula</code> block or inline <code>$…$</code>, never plain text (<code>W = G * p / 100</code>) and never a picture. The runtime renders it as MathML, which a screen reader reads.</li>
-</ul>
+<ol>
+<li>Write every formula as a <code>formula</code> block or inline <code>$…$</code>, never as plain text (<code>W = G * p / 100</code>) or a picture.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/blocks.md"><code>skills/archetypes/lernapps-explainer/references/blocks.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-generated-sound">
 <h2>The property test passes</h2>
 <p><code>explainer-generated-sound</code> · archetype:explainer · error</p>
 <div>
-<p>The build draws 200 tasks of each <code>generated</code> exercise and stops at the first that is wrong, naming its seed.</p>
-<ul>
-<li><code>where</code> holds in at least one of ten draws; the answer is defined and fits its format for every draw; no mistake gives the same value as the answer.</li>
-<li>A failure for a seed: narrow <code>given</code> or change the mistake. Never loosen the comparison.</li>
-</ul>
+<ol>
+<li>Let <code>where</code> hold in at least one of ten draws.</li>
+<li>Keep every answer within the format it declares (<code>where: [&quot;decimals(…) &lt;= 2&quot;]</code>).</li>
+<li>Let no mistake give the same value as the answer: <code>G - G * p / 100</code> equals <code>G * p / 100</code> at <code>p = 50</code>, so keep <code>p &lt;= 40</code>.</li>
+<li>Let every shortcut (the first number, the largest, the rule of three, always the same answer) fail on at least 70 % of the seeds. A choice therefore needs four answers.</li>
+<li>The build draws 200 tasks. Fix a failure in <code>given</code> or the mistake, never by loosening the comparison.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/exercises.md"><code>skills/archetypes/lernapps-explainer/references/exercises.md</code></a>.</p>
 </section>
 
 <section id="explainer-guiding-question">
 <h2>One question holds the app together</h2>
 <p><code>explainer-guiding-question</code> · archetype:explainer · hint</p>
 <div>
-<p>A list of topics is no thread: learners do not see why one chapter follows the other.</p>
-<ul>
-<li>The app has one guiding question that every chapter answers in part, in words learners would use. Fractions: &quot;Wie teile ich etwas gerecht, das nicht aufgeht?&quot; It fits every chapter, else it is the wrong question.</li>
-<li>The intro asks it. Each chapter's first page of practice says in a sentence or two what the chapter before found out and what is still open; its last page says what the chapter adds to the answer. The app's last page answers it whole.</li>
-<li>An exercise or a component that serves neither the page's question nor the guiding one goes, also when a chapter &quot;should&quot; have one like the others.</li>
-</ul>
+<ol>
+<li>Choose one question learners would ask and every chapter answers in part. Fractions: &quot;Wie teile ich etwas gerecht, das nicht aufgeht?&quot;</li>
+<li>Ask it in <code>intro</code>.</li>
+<li>On the first learning page of each chapter, say what the chapter before found out and what is still open.</li>
+<li>On the last page of each chapter, say what it adds to the answer; on the last page of the app, answer the question.</li>
+<li>Leave out an exercise or component that serves neither the question of its page nor the guiding one.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>.</p>
-</section>
-
-<section id="explainer-honest-headings">
-<h2>Headings say what the section does</h2>
-<p><code>explainer-honest-headings</code> · archetype:explainer · hint</p>
-<div>
-<p>A heading is a promise. &quot;Ausprobieren&quot; over a figure to look at sends learners looking for a control.</p>
-<ul>
-<li>Section ids stay fixed across pages; titles fit what the section does on that page. &quot;Ausprobieren&quot; only where learners operate something. A heading that promises an action the section does not offer misleads.</li>
-</ul>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-language-practice">
@@ -923,27 +894,15 @@
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/content/lernapps-exercise-patterns/references/foreign-languages.md"><code>skills/content/lernapps-exercise-patterns/references/foreign-languages.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
-<section id="explainer-languages">
-<h2>German first, every language complete</h2>
-<p><code>explainer-languages</code> · archetype:explainer · error</p>
-<div>
-<ul>
-<li><code>languages</code> in <code>src/app.yaml</code> starts with German.</li>
-<li>Every text a learner reads (content, data files, props of components) is there in each declared language, and in no other. A missing translation fails the build.</li>
-</ul>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
-</section>
-
 <section id="explainer-learner-start">
 <h2>Start where learners stand</h2>
 <p><code>explainer-learner-start</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Start each page from what learners of the grade know: the competencies its competency <code>requires</code> in the map, and their everyday life.</li>
-<li>Link the new idea to it with an analogy or a situation. Say where the analogy stops; two analogies for one idea: say what they share and where they differ.</li>
-<li>Explain a term where it is first needed. A definition box only where the page needs one.</li>
-</ul>
+<ol>
+<li>Start the explanation from what learners know: the competencies this one <code>requires</code>, or their everyday life.</li>
+<li>Link the new idea to it with a situation or an analogy. Say where the analogy stops.</li>
+<li>Explain a term where it is first needed.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -952,35 +911,23 @@
 <h2>Typical mistakes with their message</h2>
 <p><code>explainer-mistakes-diagnosed</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Computed tasks list real mistakes. Each message says what went wrong and how to fix it (&quot;Du hast vergessen, durch 100 zu teilen&quot;, not &quot;Falsch&quot;).</li>
-<li>An exercise component does the same: its <code>reason</code> names the mistake a wrong answer shows, not only that it is wrong.</li>
-</ul>
+<ol>
+<li>List two or three <code>mistakes</code> learners really make, and a <code>hint</code>.</li>
+<li>Say in each <code>message</code>, and in the <code>reason</code> of a component, what went wrong (&quot;Du hast vergessen, durch 100 zu teilen&quot;, not &quot;Falsch&quot;), never the solution (<code>quiz-feedback-explains</code>).</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
-</section>
-
-<section id="explainer-navigation">
-<h2>Every page in one chain</h2>
-<p><code>explainer-navigation</code> · archetype:explainer · error</p>
-<div>
-<ul>
-<li>The runtime builds the navigation from the order lists: every page is in one chain and reachable from the start page.</li>
-<li>A link in a text is a path from the app's root (<code>/prozent/grundwert/#regel</code>).</li>
-</ul>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/exercises.md"><code>skills/archetypes/lernapps-explainer/references/exercises.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-one-step">
 <h2>One new step per page</h2>
 <p><code>explainer-one-step</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>A page adds one new idea: one statement its exercises check. A figure with several readings can bring several.</li>
-<li>Nothing of a later competency (<code>requires</code> in the map) or page, also not among the options of an exercise.</li>
-<li>A second way to the same result is fine when it has its own derivation and example; one example per box.</li>
-</ul>
+<ol>
+<li>Teach one new idea: one statement that the exercises check.</li>
+<li>Use nothing of a later page or competency, not even among the options of an exercise.</li>
+<li>Put one example into a box. A second way to the same result needs its own derivation and example.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -989,40 +936,42 @@
 <h2>Write only the content</h2>
 <p><code>explainer-only-content</code> · archetype:explainer · error</p>
 <div>
-<p>The runtime owns rendering, so that every explainer stays accessible, readable without JavaScript and up to date with <code>lernapps update</code>.</p>
-<ul>
-<li>You write the YAML of app, chapters, pages and data, images in <code>src/images/</code>, 3D models with their credit in <code>src/models/</code>, and components with their logic and tests in <code>src/components/</code>. Any other file in <code>src/</code> fails the build.</li>
-<li><code>src/main.ts</code>, <code>index.html</code>, <code>e2e/explainer.e2e.ts</code> and the configuration stay as generated (<code>keep-the-preset</code>).</li>
-<li>What the notation cannot express goes under &quot;Where I had to guess&quot; in the plan. Never code around the runtime, and never change it.</li>
-</ul>
+<ol>
+<li>Write in <code>src/</code> only the YAML of app, chapters, pages and <code>data/</code>, and files in <code>images/</code>, <code>audio/</code>, <code>texts/</code>, <code>models/</code>, <code>datasets/</code> and <code>components/</code>. Any other file fails the build.</li>
+<li>Leave <code>src/main.ts</code>, <code>index.html</code>, <code>e2e/explainer.e2e.ts</code> and the configuration as generated (<code>keep-the-preset</code>).</li>
+<li>Note what the notation cannot express under &quot;Where I had to guess&quot; in the plan. Never change the runtime or code around it.</li>
+<li>When the build passes and a runtime test still fails, it is a bug of the template: go on as &quot;A check fails&quot; of skill <code>lernapps-cli</code> says.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/SKILL.md"><code>skills/archetypes/lernapps-explainer/SKILL.md</code></a>.</p>
 </section>
 
 <section id="explainer-open-points">
 <h2>An open task checks what the material teaches</h2>
 <p><code>explainer-open-points</code> · archetype:explainer · warning</p>
 <div>
-<ul>
-<li>An <code>open-task</code> has 2 to 5 points, each one sentence a learner can check with yes or no; together they are what a good answer needs.</li>
-<li>A point of the content names the section that teaches it (<code>source</code>). A point of form has <code>kind: form</code>.</li>
-<li>The task sets a situation, names whom the learner writes to or for, and prints the material to work on. It asks for more than the exercises before it.</li>
-<li>A content point names what must be in the answer for this material (&quot;Du nennst den Regen als Grund für die Verspätung.&quot;), not a quality of it (&quot;Du begründest gut.&quot;). Where several readings are defensible, the point asks for the evidence in the text, not for one reading.</li>
-<li>The model answer has every point, in the words of the class.</li>
-</ul>
+<ol>
+<li>Set a situation, say whom the learner writes to or for, and print the material to work on.</li>
+<li>Ask for more than the exercises before it.</li>
+<li>Write 2 to 5 points that a learner can decide with yes or no and that together make a good answer.</li>
+<li>Name in a content point what must be in the answer for this material (&quot;Du nennst beide Preise: 60 € und 60,80 €&quot;), not a quality (&quot;Du begründest gut&quot;). Link the section that teaches it (<code>source: /prozent/grundwert/#regel</code>). A point of form has <code>kind: form</code> instead.</li>
+<li>Where several answers are defensible, let the point ask for the reason, not for one answer.</li>
+<li>Put every point into the <code>solution</code>.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/exercises.md"><code>skills/archetypes/lernapps-explainer/references/exercises.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-page-goal">
 <h2>A page says why its topic matters</h2>
 <p><code>explainer-page-goal</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Near its start each page takes up the page before (or what learners know, for a chapter's first page) and shows, in a situation from their life, what goes wrong or stays open without the topic.</li>
-<li>After the situation, one sentence may name the goal (&quot;Danach kannst du …&quot;): learners like to know it. Alone it is an announcement and gives no reason. Asked &quot;What was this page for?&quot;, a learner answers with the situation.</li>
-<li>The page ends where it began: its exercises settle the situation or ones like it, and it says what comes next.</li>
-</ul>
+<ol>
+<li>Take up the page before, or on the first page of a chapter what learners know.</li>
+<li>Show in a situation from their life what goes wrong or stays open without the topic. &quot;Danach kannst du …&quot; may follow it, never replace it.</li>
+<li>Let the exercises settle this situation or one like it.</li>
+<li>End with what comes next.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -1031,46 +980,47 @@
 <h2>Numbers that fit the story</h2>
 <p><code>explainer-plausible-numbers</code> · archetype:explainer · warning</p>
 <div>
-<ul>
-<li>Ranges fit the thing (prices in whole cents, people whole); preconditions rule out misfits (90.91 people).</li>
-</ul>
+<ol>
+<li>Choose ranges that fit the thing: prices in whole cents, whole people.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/exercises.md"><code>skills/archetypes/lernapps-explainer/references/exercises.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-quote-sourced">
 <h2>Quotes exact, with their origin</h2>
 <p><code>explainer-quote-sourced</code> · archetype:explainer · warning</p>
 <div>
-<ul>
-<li>Quote exactly. Name its origin (author, work, year), source and licence.</li>
-</ul>
+<ol>
+<li>Quote word for word, and name author, work, year, source and licence.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/blocks.md"><code>skills/archetypes/lernapps-explainer/references/blocks.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-readable-without-js">
 <h2>Every page readable without JavaScript</h2>
 <p><code>explainer-readable-without-js</code> · archetype:explainer · error</p>
 <div>
-<p>A page must teach the same on a school computer that blocks scripts and for a screen reader.</p>
-<ul>
-<li>Every fact stands in a block that shows without JavaScript. Nothing a learner needs is only inside an exercise or a component.</li>
-<li>Every component that is no exercise has a <code>nojs</code> text that says what it shows, with its content.</li>
-</ul>
+<ol>
+<li>State every fact in a block that shows without JavaScript, never only inside an exercise or a component.</li>
+<li>Write solutions, <code>steps</code> and <code>nojs</code> as part of the page: without JavaScript they are what learners read.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-readable-without-js.ts"><code>check/rules/explainer-readable-without-js.ts</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/blocks.md"><code>skills/archetypes/lernapps-explainer/references/blocks.md</code></a>; checked by the check <a href="https://github.com/lernapps/tooling/blob/main/check/rules/explainer-readable-without-js.ts"><code>check/rules/explainer-readable-without-js.ts</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-representation-explained">
 <h2>Each figure and model says what it means</h2>
 <p><code>explainer-representation-explained</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Each figure, diagram and component shows what the text next to it explains. Before learners use it, the text answers the questions that apply: What is the whole or the reference? What do its parts, colours and marks mean? How does it lead to the statement of the page? What do they enter or check afterwards? (What learners change in a component: rule <code>explainer-control-purpose</code>.)</li>
-<li>The caption says what to look at; <code>alt</code> says what the figure shows. Legend, colours, marks and text name the same things; a mark does not look like a sign it is not. Several figures: a visible label says which is which. A figure to read values from has a scale.</li>
-<li>Where learners commonly misread a figure (a graph taken for a picture of the path, a longer bar for a larger number) or confuse a rule, the text names it, in a box &quot;Merke&quot; before the exercises.</li>
-</ul>
+<ol>
+<li>Before a figure, table or component, write the question it answers.</li>
+<li>Before learners use it, say what applies: the whole, the meaning of parts, colours and marks, how it leads to the statement of the page, what to enter afterwards.</li>
+<li>Say in the caption what to look at, in <code>alt</code> what the figure shows.</li>
+<li>Use the same names in legend, marks and text. Label each of several figures. Values to read off need a scale.</li>
+<li>Name a common misreading of the figure before the exercises.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -1079,115 +1029,74 @@
 <h2>The scope says what the pages teach</h2>
 <p><code>explainer-scope-matches</code> · archetype:explainer · warning</p>
 <div>
-<p>The tutor judges open answers by the scope and stays within it.</p>
-<ul>
-<li>Write the <code>scope</code> of each page in your own words, never copied from the material: what the page teaches, no more and no less.</li>
-<li><code>scope</code> in <code>src/app.yaml</code> also names what does not belong to the app and a learner or tutor might expect.</li>
-</ul>
+<ol>
+<li>On a page, say in your own words what it teaches, with its facts, terms, reasons and examples: no more, no less.</li>
+<li>In <code>src/app.yaml</code>, say in <code>text</code> what the app is about, in <code>out</code> what a learner might expect but does not find.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/structure.md"><code>skills/archetypes/lernapps-explainer/references/structure.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-stable-ids">
 <h2>Keep the ids</h2>
 <p><code>explainer-stable-ids</code> · archetype:explainer · warning</p>
 <div>
-<p>Teachers link to pages and sections, and the catalog lists them by their ids.</p>
-<ul>
-<li>Give chapters, pages, sections and exercises short, telling ids (&quot;prozentwert&quot;, &quot;regel&quot;), and keep them when the text changes.</li>
-<li>New content gets new ids. Never reuse a removed one.</li>
-</ul>
+<ol>
+<li>Use short ids of lower-case letters, digits and hyphens, unique per level.</li>
+<li>Keep a published id and never reuse a removed one: teachers and the catalog link to it.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/structure.md"><code>skills/archetypes/lernapps-explainer/references/structure.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-steps-explain">
 <h2>A solution step explains</h2>
 <p><code>explainer-steps-explain</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Each step uses the numbers of the task and gives its reason. &quot;Setze die Angaben in die Regel ein&quot; explains nothing.</li>
-<li>Given values are shown worked out, unless working them out is the exercise.</li>
-</ul>
+<ol>
+<li>Use the numbers of the task in each step and give its reason. &quot;Setze die Angaben in die Regel ein&quot; explains nothing.</li>
+<li>Show given values worked out, unless that is the exercise. Draw an intermediate number from a record (<code>{{e.factor}}</code>).</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/exercises.md"><code>skills/archetypes/lernapps-explainer/references/exercises.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="explainer-story-carries">
 <h2>A story carries the pages</h2>
 <p><code>explainer-story-carries</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>An explainer with a story: each page takes it on from the page before and ends with the next step; its tasks are steps of the story, and what is learned is used in it.</li>
-<li>The form fits age and subject, a person is not required (up to class 6 drawn children, or a place or a task; 7-9 messages or a dialogue; 10 up a real case). A page without its scene or case has no story on it.</li>
-</ul>
+<p>Only for an app with a story. Its form by age: &quot;Propose a story&quot; of skill <code>lernapps-map-assignment</code>.</p>
+<ol>
+<li>Take the story on from the page before, and end each page with its next step.</li>
+<li>Make the tasks steps of the story that use what is learned.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
-<section id="explainer-structure-by-sections">
-<h2>Structure only by sections</h2>
-<p><code>explainer-structure-by-sections</code> · archetype:explainer · error</p>
-<div>
-<p>The contents of a page, its anchors and the entry links of the catalog are made from sections.</p>
-<ul>
-<li>Every heading is a <code>section</code> block with <code>id</code> and <code>title</code>.</li>
-<li>A Markdown heading (<code>#</code>, <code>##</code>, an underlined line) in a text fails the build.</li>
-</ul>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
-</section>
-
 <section id="explainer-structure-complete">
-<h2>Every chapter and page listed once</h2>
+<h2>Every chapter and page listed once, two section levels</h2>
 <p><code>explainer-structure-complete</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>The app has at least one chapter.</li>
-<li>Every chapter folder is in <code>chapters</code> of <code>src/app.yaml</code>, every page file in <code>pages</code> of its <code>chapter.yaml</code>, exactly once, in reading order. The order of the lists is the order of the navigation; nothing is sorted by name.</li>
-</ul>
+<ol>
+<li>List every chapter folder in <code>chapters</code> and every page file in <code>pages</code>, exactly once, in reading order: this is the navigation.</li>
+<li>Write every heading as a <code>section</code> with <code>id</code> and <code>title</code>. A Markdown heading in a text fails the build.</li>
+<li>Nest sections at most two deep. A box (<code>example</code>, <code>note</code>) holds none.</li>
+</ol>
 </div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
-</section>
-
-<section id="explainer-structure-depth">
-<h2>Chapter, page, two section levels</h2>
-<p><code>explainer-structure-depth</code> · archetype:explainer · error</p>
-<div>
-<ul>
-<li>Sections nest at most two deep. Heading levels follow from the nesting; you set none.</li>
-<li>Content that needs more levels is two apps.</li>
-</ul>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/rules.md"><code>skills/archetypes/lernapps-explainer/references/rules.md</code></a>.</p>
+<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/structure.md"><code>skills/archetypes/lernapps-explainer/references/structure.md</code></a>.</p>
 </section>
 
 <section id="explainer-text-figure-agree">
 <h2>Text, figure and task tell the same</h2>
 <p><code>explainer-text-figure-agree</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Text, figure and task use the same numbers and the same whole. A switch to another example is announced.</li>
-<li>The text names only views, tools and controls the page has.</li>
-</ul>
+<ol>
+<li>Use the same numbers and the same whole in text, figure and task. Announce a switch.</li>
+<li>Name only views, tools and controls the page has.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
-</section>
-
-<section id="explainer-understandable">
-<h2>Understandable before short</h2>
-<p><code>explainer-understandable</code> · archetype:explainer · hint</p>
-<div>
-<p>Before the first text. Plain is not short: add a sentence rather than drop a connection.</p>
-<ul>
-<li>Link neighbouring statements: weil, deshalb, trotzdem.</li>
-<li>Give each paragraph one idea.</li>
-<li>Explain in one running text. At most one &quot;Merke&quot; box per page: one sentence to keep, nothing new, no second explanation.</li>
-<li>Before each table, map or diagram, write the question it answers.</li>
-<li>Call one thing by one name on every page.</li>
-</ul>
-</div>
-<p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/SKILL.md"><code>skills/archetypes/lernapps-explainer/SKILL.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
 
 <section id="interactive-app-valid">
@@ -1271,17 +1180,10 @@
 <h2>A component only where no block fits</h2>
 <p><code>prefer-built-in-block</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>Built-in blocks and exercises first. A component only for what none can express; say why in the plan.</li>
-</ul>
-<p><code>lernapps check</code> (<code>validate.mjs</code>) counts on each page (the full rules: skill <code>lernapps-explainer</code>, <code>references/rules.md</code>):</p>
-<ul>
-<li><code>explainer-text-load</code>: at most 350 words to read and 350 in tasks and feedback, at most 4 text blocks in a row, a figure, table or exercise within the first 4 blocks; a reading text counts apart (600 words).</li>
-<li><code>explainer-interaction</code>: at least four exercises, not three quarters or more guessable choices, not all of one kind.</li>
-<li><code>explainer-repetition</code>: each thing is explained once; exercises repeat it with new cases.</li>
-<li><code>explainer-page-variety</code>: from four pages on, no one set of exercise kinds on half of the pages or more.</li>
-<li><code>explainer-visual</code>: half of the pages or more have a figure, formula, code, quote, timeline, video or component.</li>
-</ul>
+<ol>
+<li>Write a component only for what no block or exercise can show or check, such as reading a value off a scale.</li>
+</ol>
+<p><code>lernapps check</code> (<code>validate.mjs</code>) counts the next five.</p>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -1318,8 +1220,8 @@
 <ul>
 <li>All categories answer the same question, the <code>criterion</code>. &quot;Hunger&quot;, &quot;Paris&quot; and &quot;1789&quot; are a cause, a place and a time: an item fits several, and learners guess labels.</li>
 <li>Try every item in every category, by what the page taught. Fits two: change the item, or make the overlap the topic (<code>alsoAccepted</code>, and the text says that an item may fit two).</li>
-<li>In mathematics the definition decides, and it may allow two at once (a right-angled isosceles triangle). In languages, history or biology you decide: check each item against a source.</li>
-<li>It holds for a component of your own too: its levels, its kinds of link, its features to tick. Try each against each item; every answer a learner can defend with the page's own test or definition is accepted, the message never denies it, and the page explains each category and level before it asks for one.</li>
+<li>Where a definition decides, it may allow two categories at once. Where you decide, check each item against a source.</li>
+<li>It holds for a component of your own too: its levels, its features to tick. Try each against each item; every answer a learner can defend with the page's own test or definition is accepted, the message never denies it, and the page explains each category and level before it asks for one.</li>
 <li>A category is a word or short phrase that fits several items and describes none in particular.</li>
 <li>With two categories a wrong answer tells the right one: rather three that fit, or <code>true-false</code>. Never invent a category to fill up.</li>
 </ul>
@@ -1374,7 +1276,7 @@
 <li><code>links</code> is optional, in a quiz and for a question of an explainer: the schema does not require it. Add a link only where a source adds something to exactly this question that the explanation does not say, e.g. the article on the very term or event asked about, best the German Wikipedia (<code>https://de.wikipedia.org/wiki/...</code>).</li>
 <li><code>title</code> names the page (&quot;Uluru (Wikipedia)&quot;).</li>
 <li>Never the learning map of lernapps.net (<code>https://lernapps.net/apps/map/…</code>): it is an index of competencies, no source on this question, and the build rejects it.</li>
-<li>A general article on the subject adds nothing (&quot;Französische Sprache&quot; for any question about French): leave the links out. No page of its own for a term (like &quot;Wortgleichung&quot;): leave them out too, rather than a page that fits badly.</li>
+<li>A general article on the subject adds nothing: leave the links out. No page of its own for a term: leave them out too, rather than a page that fits badly.</li>
 <li>HTTP 429 → tell the creator which; mark the facts &quot;not checked&quot; in the plan; go on.</li>
 </ul>
 </div>
@@ -1424,7 +1326,7 @@
 <div>
 <ul>
 <li>Wrong options are real things of the same kind (a river for a river), with true background.</li>
-<li>The right answer does not stand out: across a page or round it is not mostly the longest, not mostly in one place, and the number of right options in <code>multiple-choice</code> varies. A <code>generated</code> task does not give it away by a capital letter, a signal word or its length. Count it in a test when you generate or write many.</li>
+<li>The right answer does not stand out: across a page or round it is not mostly the longest, not mostly in one place, and the number of right options in <code>multiple-choice</code> varies. A <code>generated</code> task does not give it away by its form, a signal word or its length. Count it in a test when you generate or write many.</li>
 <li>Options alike in length and form. No &quot;Alle genannten&quot;, &quot;Keine davon&quot; or jokes. Three or four options; a <code>generated</code> choice four or more.</li>
 </ul>
 </div>
@@ -1487,10 +1389,10 @@
 <h2>Every page has exercises</h2>
 <p><code>topic-has-exercises</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>Every page has at least one exercise that practises what the page explains, with solution or feedback; best in a last section &quot;Übung&quot;.</li>
-<li>Except a recap page (<code>recap</code>, format 2): it repeats one or several prerequisites the app does not practise and needs no exercise; one or two to check what it repeats are fine, three are not. A page that practises is no recap page: give it <code>competencies</code>.</li>
-</ul>
+<ol>
+<li>Give every page at least one exercise that practises what the page explains.</li>
+<li>A recap page needs none and may have two that check what it repeats.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer-design/references/rules.md"><code>skills/archetypes/lernapps-explainer-design/references/rules.md</code></a>; judged by the rubric item in <a href="https://github.com/lernapps/tooling/blob/main/review/archetypes/explainer.md"><code>review/archetypes/explainer.md</code></a>.</p>
 </section>
@@ -1499,9 +1401,9 @@
 <h2>Browser globals only once mounted</h2>
 <p><code>vue-component-browser-globals</code> · archetype:explainer, archetype:interactive · error</p>
 <div>
-<ul>
-<li><code>window</code>, <code>document</code>, <code>localStorage</code> etc. only in <code>onMounted</code> or later unmount hooks (server render has none).</li>
-</ul>
+<ol>
+<li>Use <code>window</code>, <code>document</code>, <code>localStorage</code> and the like only in <code>onMounted</code> or later hooks.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>; checked by the lint rule <a href="https://github.com/lernapps/tooling/blob/main/lint/rules/vue-component-browser-globals.ts"><code>lint/rules/vue-component-browser-globals.ts</code></a>.</p>
 </section>
@@ -1510,15 +1412,14 @@
 <h2>An exercise component has its logic module</h2>
 <p><code>vue-component-exercise-contract</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>Emits <code>answer</code> → <code>src/components/&lt;Name&gt;.ts</code> with pure, deterministic <code>generate(seed, props)</code>, <code>check(task, answer)</code>, <code>solution(task)</code>, <code>wrong(task)</code>, <code>reason(task, answer, props, lang)</code>; property test passes.</li>
-<li>Emits no <code>answered</code> (the old contract): the explainer draws &quot;Prüfen&quot; and checks; a component draws none.</li>
-<li>Block lists <code>examples</code> with at least one <code>accepted</code> and one <code>rejected</code>, <code>{ answer, seed? }</code> in the shape of <code>check</code> (no seed: seeds 1–50), incl. another correct answer where the text allows.</li>
-<li>Declares prop <code>seed: number</code>, shows <code>generate(seed, props)</code>. The explainer gives the seed, shows &quot;Aufgabe Nr.&quot;, &quot;Neue Aufgabe&quot;, keeps <code>?&lt;id&gt;=&lt;n&gt;</code>: never draw a seed or offer &quot;next&quot; inside.</li>
-<li>Also exports <code>describe(task, props, lang)</code> → <code>{ task, solution }</code> (restricted Markdown, task exactly as shown) and <code>about = { task, answer, correct, mistakes }</code> (texts by language). The tutor reads only these (the tutor page, no-JS text).</li>
-<li>Any exercise may carry <code>examples: { accepted, rejected }</code>; <code>generated</code>: expressions of <code>given</code> and <code>answer</code>, per seed (e.g. <code>reverse(answer)</code>).</li>
-<li>With <code>template</code>, <code>params</code>, <code>mistakes</code> and <code>show</code> (all four or none, rule <code>vue-component-tutor-table</code>): <code>check</code> accepts the solution and rejects each mistake's answer, <code>params</code> gives the same names for every task, each placeholder of <code>template</code> is one of them.</li>
-</ul>
+<p>A component that emits <code>answer</code> is an exercise, and only the input of its task. The explainer draws &quot;Prüfen&quot; and &quot;Neue Aufgabe&quot;, checks and shows the feedback.</p>
+<ol>
+<li>Emit <code>answer</code> on every change, <code>undefined</code> while there is none. Emit no <code>answered</code>, draw no &quot;Prüfen&quot; and no <code>&lt;form&gt;</code>, and do not call <code>check</code>. Your own buttons are <code>type=&quot;button&quot;</code>.</li>
+<li>Declare the prop <code>seed: number</code> and show <code>generate(seed, props)</code>; never draw a seed. Optional: <code>checked: boolean</code>, true once the current answer is checked.</li>
+<li>Export from <code>&lt;Name&gt;.ts</code>, as pure functions:<ul><li><code>generate(seed, props)</code>: the task;</li><li><code>check(task, answer)</code>: true for every right answer, not only for <code>solution</code>;</li><li><code>solution(task)</code> and <code>wrong(task)</code>: a right and a wrong answer;</li><li><code>reason(task, answer, props, lang)</code>: what does not fit in a wrong answer, never the solution; <code>undefined</code> for none;</li><li><code>describe(task, props, lang)</code>: <code>{ task, solution }</code> in restricted Markdown, the task exactly as shown;</li><li><code>about</code>: <code>{ task, answer, correct, mistakes }</code>, texts by language for the tutor; <code>answer</code> says what the learner does, <code>mistakes</code> match <code>examples.rejected</code>.</li></ul></li>
+<li>Give the block <code>examples</code> with at least one <code>accepted</code> and one <code>rejected</code>, <code>{ answer, seed? }</code>, among them another right answer where the task allows one. Without <code>seed</code> the example must hold for seeds 1 to 50.</li>
+<li>Where it offers categories, levels or features, follow <code>quiz-clean-categories</code> and test every item with every category.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>.</p>
 </section>
@@ -1527,10 +1428,10 @@
 <h2>Imports only from the allowed packages</h2>
 <p><code>vue-component-imports</code> · archetype:explainer, archetype:interactive · error</p>
 <div>
-<ul>
-<li>Only <code>vue</code>, <code>@lernapps/app-templates</code>, <code>@lernapps/tooling/storage</code>, <code>i18n</code>, <code>a11y</code>, own folder. Types from anywhere.</li>
+<ol>
+<li>Import only from <code>vue</code>, <code>@lernapps/app-templates</code>, <code>@lernapps/tooling/storage</code>, <code>i18n</code>, <code>a11y</code> and your own folder; types from anywhere.</li>
 <li>Interactive: also the app's <code>src/</code> files and its <code>dependencies</code>.</li>
-</ul>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>; checked by the lint rule <a href="https://github.com/lernapps/tooling/blob/main/lint/rules/vue-component-imports.ts"><code>lint/rules/vue-component-imports.ts</code></a>.</p>
 </section>
@@ -1539,9 +1440,9 @@
 <h2>No code or HTML from strings</h2>
 <p><code>vue-component-no-html-injection</code> · archetype:explainer, archetype:interactive · error</p>
 <div>
-<ul>
-<li>No <code>eval</code>, <code>new Function</code>, <code>innerHTML</code>, <code>v-html</code>: the template renders.</li>
-</ul>
+<ol>
+<li>Use no <code>eval</code>, <code>new Function</code>, <code>innerHTML</code> or <code>v-html</code>.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>; checked by the lint rule <a href="https://github.com/lernapps/tooling/blob/main/lint/rules/vue-component-no-html-injection.ts"><code>lint/rules/vue-component-no-html-injection.ts</code></a>.</p>
 </section>
@@ -1550,9 +1451,9 @@
 <h2>No network</h2>
 <p><code>vue-component-no-network</code> · archetype:explainer, archetype:interactive · error</p>
 <div>
-<ul>
-<li>No request, no URL import: props or bundle.</li>
-</ul>
+<ol>
+<li>Make no request and import no URL.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>; checked by the lint rule <a href="https://github.com/lernapps/tooling/blob/main/lint/rules/vue-component-no-network.ts"><code>lint/rules/vue-component-no-network.ts</code></a>.</p>
 </section>
@@ -1561,10 +1462,11 @@
 <h2>Every component block has its <code>nojs</code> text</h2>
 <p><code>vue-component-nojs</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>Every non-exercise <code>vue-component</code> block: <code>nojs</code> in every language (exercise: from <code>describe</code>): what it shows and does, with content; same meaning without JS.</li>
-<li>Schema requires it; <code>lernapps check</code> finds empty or hidden ones (<code>explainer-readable-without-js</code>).</li>
-</ul>
+<ol>
+<li>Give every block that is no exercise a <code>nojs</code> that carries the meaning alone: what the component shows, with its content.</li>
+<li>The running component replaces it. <code>defineOptions({ nojs: &quot;caption&quot; })</code> keeps it folded below.</li>
+<li>Give an exercise none: its text comes from <code>describe</code>.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>.</p>
 </section>
@@ -1573,9 +1475,12 @@
 <h2>Props as the component declares them</h2>
 <p><code>vue-component-props-valid</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li><code>defineProps&lt;{ … }&gt;()</code> with types; each block passes exactly the declared props, of their types.</li>
-</ul>
+<ol>
+<li>Declare <code>defineProps&lt;{ … }&gt;()</code> with <code>string</code>, <code>number</code>, <code>boolean</code>, literals, unions, arrays and object types of them, inline, as a local alias, or imported from a file of <code>src/components/</code>. Not <code>null</code>; an optional prop instead of <code>undefined</code>.</li>
+<li>Pass exactly the declared props. A <code>string</code> prop is a learner text: a map with several languages.</li>
+<li>Give a list from a data file as <code>{ data: &lt;name&gt; }</code>: the records, cut to the fields the item type declares. Each record needs these fields; a field may itself be a list or a record. Never copy records into <code>props</code>.</li>
+<li>Give a long text, or a long <code>nojs</code>, as <code>{ file: &lt;name&gt; }</code>: <code>src/texts/&lt;name&gt;.md</code>, with <code>source</code> and <code>licence</code> (and <code>title</code>, <code>author</code>, <code>year</code>) in its front matter. <code>as: markdown</code> keeps line breaks, <code>as: credit</code> gives the credit.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>.</p>
 </section>
@@ -1584,9 +1489,9 @@
 <h2>Within 20 kB</h2>
 <p><code>vue-component-size</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li>Own code max 20 kB gzip. More → split, or a new block: write it into the retrospective.</li>
-</ul>
+<ol>
+<li>Keep its own code within 20 kB gzip.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>.</p>
 </section>
@@ -1595,9 +1500,9 @@
 <h2>A test per component</h2>
 <p><code>vue-component-tested</code> · archetype:explainer · error</p>
 <div>
-<ul>
-<li><code>src/components/&lt;Name&gt;.test.ts</code> per component, testing its logic: other right answers the text allows, typical wrong ones with reasons, edge cases. Run by <code>lernapps check</code>.</li>
-</ul>
+<ol>
+<li>Test the logic: other right answers, typical wrong ones with their reasons, edge cases.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>.</p>
 </section>
@@ -1606,11 +1511,11 @@
 <h2>An exercise component declares its exercise for the tutor</h2>
 <p><code>vue-component-tutor-table</code> · archetype:explainer · hint</p>
 <div>
-<ul>
-<li>The logic module also exports <code>template(props, lang)</code>: the task once, <code>{name}</code> for each input; <code>params(task, props, lang)</code>: the inputs by name (<code>{ G: 1260, p: 15 }</code>), numbers or texts, the same names for every task; <code>mistakes(task, props)</code>: per <code>about.mistakes</code>, in order, the answer it gives, <code>undefined</code> where none; <code>show(answer, task, props, lang)</code>: an answer as text, short (&quot;C&quot;, &quot;3 Kästchen&quot;).</li>
-<li>The tutor page then has the task once, the mistakes as F1, F2 … and a table of every number (inputs, solution, each mistake), like <code>generated</code>. Without them: each number's <code>describe</code> as far as 64 kB allow, and the build's hint names the block.</li>
-<li>Example: <code>node_modules/@lernapps/app-templates/explainer/src/components/ProzentFeld.ts</code>, the template's.</li>
-</ul>
+<ol>
+<li>Export all four or none:<ul><li><code>template(props, lang)</code>: the task once, with <code>{name}</code> for each input;</li><li><code>params(task, props, lang)</code>: the inputs by name (<code>{ G: 1260, p: 15 }</code>), the same names for every task. One that is not in <code>template</code> shows as &quot;(verdeckt)&quot;: the tutor knows it, the learner does not;</li><li><code>mistakes(task, props)</code>: per entry of <code>about.mistakes</code>, in order, the answer it gives, <code>undefined</code> where none is fixed;</li><li><code>show(answer, task, props, lang)</code>: an answer as short text (&quot;C&quot;, &quot;3 Kästchen&quot;).</li></ul></li>
+<li>Keep one kind of task per block; else make the sentence that changes an input (<code>{Aufgabe}</code>).</li>
+<li>Example: <code>node_modules/@lernapps/app-templates/explainer/src/components/ProzentFeld.ts</code>.</li>
+</ol>
 </div>
 <p>Told in <a href="https://github.com/lernapps/tooling/blob/main/skills/archetypes/lernapps-explainer/references/components.md"><code>skills/archetypes/lernapps-explainer/references/components.md</code></a>.</p>
 </section>
