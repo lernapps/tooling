@@ -22,16 +22,6 @@ that practises something other than what its page explains, or one whose solutio
 check their answer; a task that shows several representations at once. Name the page and the exercise. Not here:
 content of a later page (`explainer-one-step`), the order of the exercises (`explainer-exercise-progression`).
 
-## Understandable before short
-
-```rubric
-id: explainer-understandable
-```
-
-Read every page as a learner of its grade. A finding: an open connection between statements, several ideas in one
-paragraph, a "Merke" box that hints or adds something new, a table, map or diagram without its question, two names
-for one thing. Quote it and write the fix.
-
 ## Typical mistakes, diagnosed
 
 ```rubric
@@ -49,7 +39,8 @@ id: explainer-open-points
 ```
 
 Read every `open-task` with the sections its points name. A finding: a point that is not in the named section or not
-in the material at all; a point a learner cannot check with yes or no; points that miss what a good answer needs; a
+in the material at all; a point a learner cannot check with yes or no; a content point that names a quality ("gut begründet") instead
+of what must be in the answer for this material; a task without a situation or without the material it asks about; points that miss what a good answer needs; a
 model answer that lacks a point or is not in the words of the class.
 
 ## Scope matches the pages
@@ -160,9 +151,10 @@ gets stuck or is misled. Level 1: a learner gets there with a detour or a guess.
 id: explainer-page-goal
 ```
 
-Unit: a page. 2: near its start the page says what learners will be able to do after it and how it builds on the page
-before (or on what they know); its exercises check that. 1: one of the two is missing, or the exercises check
-something else. 0: neither. Quote the sentence. Not here: how the page starts its explanation
+Unit: a page. 2: near its start the page takes up the page before (or what learners know) and shows in a situation why
+its topic matters; its exercises settle that situation or ones like it. 1: one of the two is missing, the reason is
+only an announcement ("Danach kannst du …" without a situation before it), or the exercises check something else. 0: neither. Quote the
+sentence. Not here: how the page starts its explanation
 (`explainer-learner-start`).
 
 ## Learners start where they stand
@@ -212,7 +204,7 @@ id: explainer-text-figure-agree
 Unit: a section. 2: the same numbers and the same whole in its text, figures and task; a switch to another example
 announced; the text names only tools and views the page has. 1: a switch of numbers without notice. 0: the text names
 a view, a tool or a control the page does not have, or describes another figure. Quote the text and say what the
-page shows. Not here: headings (`explainer-honest-headings`).
+page shows.
 
 ## One new step per page
 
@@ -245,16 +237,6 @@ Unit: an exercise with steps or a worked example. Read the steps of three tasks;
 each step uses the task's numbers and gives its reason; given values are worked out. 1: a step without its reason, or
 a given value as an unworked term. 0: a step that only says to apply a rule ("Setze die Angaben in die Regel ein").
 Quote the step. Not here: the message to a wrong answer (`explainer-mistakes-diagnosed`).
-
-## Headings say what the section does
-
-```rubric
-id: explainer-honest-headings
-```
-
-Unit: a page. 2: every heading fits its section; "Ausprobieren" only where learners operate something. 1: a heading
-that is vague or fits only half its section. 0: a heading that promises an action the section does not offer. Name
-the section.
 
 ## Address fits the age
 

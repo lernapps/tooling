@@ -31,6 +31,7 @@ const EXERCISE = new Set([
   "number",
   "ordering",
   "matching",
+  "categorization",
   "generated",
   "language-task",
   "speaking-task",

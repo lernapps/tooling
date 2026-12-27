@@ -51,6 +51,18 @@ describe("measurePage", () => {
     expect(m.feedbackWords).toBeGreaterThan(0);
   });
 
+  test("counts a categorization as an exercise, not as a guessable choice, and its texts as the exercise's", () => {
+    const m = measurePage(
+      page(
+        "  - type: categorization\n    id: c\n    text: Ordne ein.\n    criterion: Klasse\n    categories: [A, B, C]\n    items:\n      - { text: Hai, category: A, hint: Womit atmet er, reason: Er hat Kiemen }\n    explanation: Weil.\n",
+      ),
+    );
+    expect(m.exercises).toEqual(["categorization"]);
+    expect(m.choiceExercises).toBe(0);
+    expect(m.proseWords).toBe(0);
+    expect(m.feedbackWords).toBeGreaterThan(0);
+  });
+
   test("reads the blocks of a section and of a box in order", () => {
     const m = measurePage(
       "blocks:\n  - type: section\n    id: s\n    title: S\n    blocks:\n      - type: example\n        title: E\n        blocks:\n          - type: text\n            text: eins zwei\n",

@@ -371,6 +371,14 @@ test("the reading path of an explainer stays within its budget", () => {
   // instead of repeating its skills and AGENTS.md.
   // Raised from 111 500 to 112 600: writing for understanding (`explainer-understandable`), one sub-agent per chapter
   // (`explainer-agent-per-chapter`) and the three questions of the learner check.
+  // Raised from 112 600 to 116 900: the question type `categorization` with how to choose categories
+  // (`quiz-clean-categories`), a concrete open task with its example (`explainer-open-points`), and what 31 German
+  // explainers got wrong with every check passed: no reason for the page, one thing explained four times, answers that
+  // stand out.
+  // Raised from 116 900 to 118 600: the guiding question of the app (`explainer-guiding-question`). Two first drafts
+  // compared blind had no thread between their chapters, and their own components rejected right answers.
+  // Lowered from 118 600 to 103 000 (the path had 102 754): the explainer skills hold only the method of an explainer, as
+  // numbered rules, and what holds for one subject only moved into the reference of that subject.
   const skill = (group: string, name: string, ...references: string[]) =>
     ["SKILL.md", ...references.map((reference) => `references/${reference}`)].map(
       (path) => `skills/${group}/${name}/${path}`,
@@ -397,7 +405,7 @@ test("the reading path of an explainer stays within its budget", () => {
     expect(plan, `the plan of the explainer loads ${name}`).toContain(`\`${name}\``);
   }
   const characters = plan.length + path.reduce((sum, file) => sum + read(file).length, 0);
-  expect(characters).toBeLessThanOrEqual(112_600);
+  expect(characters).toBeLessThanOrEqual(103_000);
 });
 
 test("AGENTS.md holds every process rule of workflow-rules.md, as the table scripts/agents-md.ts writes", async () => {
