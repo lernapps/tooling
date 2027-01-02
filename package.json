@@ -131,7 +131,7 @@
     "@lernapps/site": "github:lernapps/lernapps.github.io#5a498a94f51012a1cf40c6b48697b756c6b8683f",
     "@types/node": "26.6.12",
     "ajv": "8.21.0",
-    "vite-plus": "1.4.0"
+    "vite-plus": "1.12.0"
   },
   "peerDependencies": {
     "vite-plus": "1.0.0 || 1.4.0"
