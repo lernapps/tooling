@@ -127,7 +127,7 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@doctc/arc42": "0.38.0",
+    "@doctc/arc42": "0.40.0",
     "@lernapps/site": "github:lernapps/lernapps.github.io#d06f6cdd018a0eb56c9811b20f7fba903a08f805",
     "@types/node": "26.6.12",
     "ajv": "8.20.0",
